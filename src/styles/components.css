@@ -40,7 +40,7 @@
 }
 
 .form-input {
-  @apply w-full bg-[#07101e] border border-[rgba(11,191,160,0.15)] px-4 py-3 text-sm text-foreground placeholder-[#4e7a99]/60 focus:outline-none focus:border-accent/50 transition-colors;
+  @apply w-full bg-[#061a2e] border border-[rgba(8,140,200,0.2)] px-4 py-3 text-sm text-foreground placeholder-[#4a7fa8]/60 focus:outline-none focus:border-accent/50 transition-colors;
 }
 
 .form-input--textarea {
@@ -56,7 +56,7 @@
 }
 
 .contact-form__success {
-  @apply text-center py-14 border border-accent/20 bg-[#07101e]/60;
+  @apply text-center py-14 border border-accent/20 bg-[#061a2e]/60;
 }
 
 .contact-form__success-title {
@@ -68,6 +68,72 @@
   @apply text-muted-foreground text-sm;
 }
 
+/* ── Theme Toggle ───────────────────────────────────────────────────────────── */
+
+.theme-toggle {
+  @apply flex items-center gap-1.5 text-[11px] tracking-[0.18em] uppercase text-muted-foreground hover:text-accent transition-colors duration-200 border border-transparent hover:border-accent/25 px-2.5 py-1.5;
+}
+
+.theme-toggle__icon {
+  @apply text-accent text-[13px] leading-none;
+}
+
+.theme-toggle__label {
+  @apply hidden sm:inline;
+}
+
+/* Light theme overrides for hard-coded dark colours in components */
+.theme-light .hero__bg {
+  background: #c8e8e2;
+}
+
+.theme-light .hero__bg-img {
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+}
+
+.theme-light .hero__bg-gradient-v {
+  background: linear-gradient(to top, #f4f8f7 0%, rgba(244,248,247,0.4) 50%, transparent 100%);
+}
+
+.theme-light .hero__bg-gradient-h {
+  background: linear-gradient(to right, rgba(244,248,247,0.8) 0%, transparent 60%);
+}
+
+.theme-light .nav-bar--scrolled {
+  background: rgba(244, 248, 247, 0.96);
+  border-bottom-color: rgba(7, 184, 154, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+.theme-light .nav-bar__drawer {
+  background: rgba(244, 248, 247, 0.98);
+  border-top-color: rgba(7, 184, 154, 0.15);
+}
+
+.theme-light .footer {
+  background: #e8f2f0;
+  border-top-color: rgba(7, 184, 154, 0.12);
+}
+
+.theme-light .footer__bottom {
+  border-top-color: rgba(7, 184, 154, 0.1);
+}
+
+.theme-light .featured {
+  background: #edf5f3;
+}
+
+.theme-light .clients {
+  background: #edf5f3;
+  border-color: rgba(7, 184, 154, 0.1);
+}
+
+.theme-light .pixieset-note,
+.theme-light .store__note {
+  background: #edf5f3;
+}
+
 /* ── NavBar ─────────────────────────────────────────────────────────────────── */
 
 .nav-bar {
@@ -75,7 +141,7 @@
 }
 
 .nav-bar--scrolled {
-  @apply bg-[#04080f]/96 backdrop-blur-sm border-b border-[rgba(11,191,160,0.1)];
+  @apply bg-[#03111f]/96 backdrop-blur-sm border-b border-[rgba(8,140,200,0.15)];
 }
 
 .nav-bar__inner {
@@ -96,7 +162,7 @@
 }
 
 .nav-bar__drawer {
-  @apply md:hidden bg-[#04080f]/98 backdrop-blur-sm border-t border-[rgba(11,191,160,0.1)] px-6 py-6 flex flex-col gap-5;
+  @apply md:hidden bg-[#03111f]/98 backdrop-blur-sm border-t border-[rgba(8,140,200,0.15)] px-6 py-6 flex flex-col gap-5;
 }
 
 .nav-link {
@@ -114,7 +180,7 @@
 /* ── Footer ─────────────────────────────────────────────────────────────────── */
 
 .footer {
-  @apply bg-[#020609] border-t border-[rgba(11,191,160,0.08)] py-16 px-6;
+  @apply bg-[#020d1a] border-t border-[rgba(8,140,200,0.1)] py-16 px-6;
 }
 
 .footer__grid {
@@ -201,20 +267,19 @@
 }
 
 .hero__bg {
-  @apply absolute inset-0 bg-[#030f1a];
+  @apply absolute inset-0 bg-[#031525];
 }
 
 .hero__bg-img {
   @apply w-full h-full object-cover opacity-55;
-  mix-blend-mode: luminosity;
 }
 
 .hero__bg-gradient-v {
-  @apply absolute inset-0 bg-gradient-to-t from-[#04080f] via-[#04080f]/30 to-transparent;
+  @apply absolute inset-0 bg-gradient-to-t from-[#03111f] via-[#03111f]/30 to-transparent;
 }
 
 .hero__bg-gradient-h {
-  @apply absolute inset-0 bg-gradient-to-r from-[#04080f]/70 via-transparent to-transparent;
+  @apply absolute inset-0 bg-gradient-to-r from-[#03111f]/70 via-transparent to-transparent;
 }
 
 .hero__content {
@@ -239,17 +304,9 @@
   @apply flex items-center gap-7;
 }
 
+/* Scroll cue hidden — depth gauge serves this purpose */
 .hero__scroll-cue {
-  @apply absolute bottom-8 right-8 flex flex-col items-center gap-3 opacity-30;
-}
-
-.hero__scroll-line {
-  @apply w-px h-14 bg-foreground;
-  animation: pulse 2s infinite;
-}
-
-.hero__scroll-label {
-  @apply text-[9px] tracking-[0.3em] uppercase rotate-90 origin-center translate-x-3;
+  display: none;
 }
 
 /* ── About ──────────────────────────────────────────────────────────────────── */
@@ -271,7 +328,7 @@
 }
 
 .about__image-overlay {
-  @apply absolute inset-0 bg-gradient-to-t from-[#04080f]/50 to-transparent pointer-events-none;
+  @apply absolute inset-0 bg-gradient-to-t from-[#03111f]/50 to-transparent pointer-events-none;
 }
 
 .about__accent-line {
@@ -291,7 +348,7 @@
 /* ── Collections Carousel ───────────────────────────────────────────────────── */
 
 .carousel-section {
-  @apply py-24 overflow-hidden;
+  @apply py-24;
 }
 
 .carousel-section__header {
@@ -309,13 +366,23 @@
 }
 
 .carousel-section__track {
-  @apply flex gap-4 overflow-x-auto pl-6 pr-6 snap-x snap-mandatory pb-4 items-center justify-center;
+  @apply flex overflow-x-auto snap-x snap-mandatory pb-4;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  gap: 1rem;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
+.carousel-section__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Each card takes exactly 1/4 of the visible track, accounting for 3 gaps */
 .carousel-card {
-  @apply snap-start flex-shrink-0 w-72 md:w-80 text-left cursor-pointer;
+  @apply snap-start flex-shrink-0 text-left cursor-pointer;
+  width: calc(25% - 0.75rem);
+  min-width: 220px;
 }
 
 .carousel-card__frame {
@@ -323,7 +390,7 @@
 }
 
 .carousel-card__overlay {
-  @apply absolute inset-0 bg-gradient-to-t from-[#04080f]/90 via-[#04080f]/10 to-transparent;
+  @apply absolute inset-0 bg-gradient-to-t from-[#03111f]/90 via-[#03111f]/10 to-transparent;
 }
 
 .carousel-card__info {
@@ -346,7 +413,7 @@
 /* ── Featured Collection ────────────────────────────────────────────────────── */
 
 .featured {
-  @apply py-24 px-6 bg-[#030710];
+  @apply py-24 px-6 bg-[#041628];
 }
 
 .featured__inner {
@@ -448,7 +515,7 @@
 /* ── Clients ────────────────────────────────────────────────────────────────── */
 
 .clients {
-  @apply py-20 px-6 bg-[#030710] border-y border-[rgba(11,191,160,0.08)];
+  @apply py-20 px-6 bg-[#041628] border-y border-[rgba(8,140,200,0.1)];
 }
 
 .clients__inner {
@@ -511,7 +578,7 @@
 }
 
 .collection-card__overlay {
-  @apply absolute inset-0 bg-gradient-to-t from-[#04080f]/90 via-transparent to-transparent;
+  @apply absolute inset-0 bg-gradient-to-t from-[#03111f]/90 via-transparent to-transparent;
 }
 
 .collection-card__info {
@@ -732,7 +799,7 @@
   height: 9px;
   border-radius: 50%;
   background: var(--color-accent);
-  box-shadow: 0 0 12px rgba(8, 219, 184, 0.7);
+  box-shadow: 0 0 12px rgba(107, 174, 212, 0.7);
   transform: translateY(-50%);
   transition: top 0.1s linear;
 }

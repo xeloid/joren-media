@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { SectionLabel } from "../../components/shared/SectionLabel";
-import { img } from "../../lib/images";
+import { img_new } from "../../lib/images";
 
 export function HeroSection() {
   return (
@@ -9,12 +9,13 @@ export function HeroSection() {
       {/* Background */}
       <div className="hero__bg">
         <img
-          src={img("1682686580849-3e7f67df4015", 2400, 1400)}
+          /*src={img("1682686580849-3e7f67df4015", 2400, 1400)}*/
+          src={img_new("hero", "Scuba Diver", 2400, 1400).src}
           alt="Cathedral light through ocean water"
           className="hero__bg-img"
         />
-        <div className="hero__bg-gradient-v" />
-        <div className="hero__bg-gradient-h" />
+        <div /*className="hero__bg-gradient-v" />
+        <div className="hero__bg-gradient-h" *//>
       </div>
 
       <div className="hero__content">

@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { SectionLabel } from "../../components/shared/SectionLabel";
 import { ImageWithFallback } from "../../components/figma/ImageWithFallback";
-import { img } from "../../lib/images";
+import { img_new } from "../../lib/images";
 
 export function AboutSection() {
   return (
@@ -12,7 +12,8 @@ export function AboutSection() {
         <div className="about__image-wrap">
           <div className="about__image-frame">
             <ImageWithFallback
-              src={img("1574249292777-391006cfa6c6", 900, 1200)}
+              /*src={img("1574249292777-391006cfa6c6", 900, 1200)}*/
+              src={img_new("hero", "JoWithSeal", 2400, 1400).src}
               alt="Joren diving in the deep ocean"
               className="w-full h-full object-cover"
             />

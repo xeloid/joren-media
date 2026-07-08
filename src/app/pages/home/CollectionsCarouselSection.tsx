@@ -11,8 +11,10 @@ export function CollectionsCarouselSection() {
 
   const scroll = (dir: "left" | "right") => {
     if (!scrollRef.current) return;
+    // Scroll by one card width (25% of the track width)
+    const cardWidth = scrollRef.current.offsetWidth / 4;
     scrollRef.current.scrollBy({
-      left: dir === "left" ? -340 : 340,
+      left: dir === "left" ? -cardWidth : cardWidth,
       behavior: "smooth",
     });
   };
