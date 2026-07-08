@@ -8,7 +8,7 @@ export const sanityClient = createClient({
   projectId: "ivha5gu1",
   dataset: "production",
   apiVersion: "2026-05-15",
-  useCdn: true, // true = fast cached reads for public content
+  useCdn: import.meta.env.PROD, // CDN in production, direct API in dev
 });
 
 // ─── Image URL builder ────────────────────────────────────────────────────────
