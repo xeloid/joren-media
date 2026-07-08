@@ -6,7 +6,7 @@ import { ThemeToggle } from "../shared/ThemeToggle";
 const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/collections", label: "Collections" },
-  { to: "/store", label: "Store" },
+  // { to: "/store", label: "Store" },
   { to: "/contact", label: "Contact" },
   { to: "/story", label: "My Story" },
 ];
