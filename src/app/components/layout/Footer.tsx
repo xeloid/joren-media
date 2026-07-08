@@ -4,7 +4,6 @@ import { Instagram } from "lucide-react";
 const FOOTER_LINKS = [
   ["/", "Home"],
   ["/collections", "Collections"],
-  // ["/store", "Store"],
   ["/contact", "Contact"],
   ["/story", "My Story"],
 ] as const;
@@ -47,7 +46,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="footer__contact-link footer__contact-link--icon"
             >
-              {/* <Instagram size={13} /> @jorenmedia */}
+              <Instagram size={13} /> @jorenmedia
             </a>
           </div>
         </div>
