@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -7,10 +7,31 @@ export function ContactForm() {
     email: "",
     subject: "",
     message: "",
+    website: "", // Honeypot trap
   });
+
+  // Time trap: record when the form was first rendered.
+  // TODO: When a backend is added, replace this with an HMAC-signed token
+  //       issued by a /api/form-token endpoint so the timestamp can't be
+  //       forged by a bot that runs the full JS bundle.
+  const mountedAt = useRef<number>(Date.now());
 
   const handle = (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Honeypot check
+    if (form.website) {
+      setSent(true);
+      return;
+    }
+
+    // Time trap
+    const elapsed = Date.now() - mountedAt.current;
+    if (elapsed < 4000) {
+      setSent(true);
+      return;
+    }
+
     setSent(true);
   };
 
@@ -72,6 +93,21 @@ export function ContactForm() {
           onChange={(e) => setForm({ ...form, message: e.target.value })}
           className="form-input form-input--textarea"
           placeholder="Tell me about your project..."
+        />
+      </div>
+
+      {/* Honeypot is visually hidden from humans, tempting for bots.
+          We use CSS hiding (not type="hidden") so it appears in the DOM. */}
+      <div className="form-honeypot" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          type="text"
+          id="website"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.website}
+          onChange={(e) => setForm({ ...form, website: e.target.value })}
         />
       </div>
 

@@ -68,6 +68,19 @@
   @apply text-muted-foreground text-sm;
 }
 
+/* Honeypot field must NOT use display:none or visibility:hidden — that would hide it from bots too. */
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  tab-index: -1;
+}
+
 /* ── Theme Toggle ───────────────────────────────────────────────────────────── */
 
 .theme-toggle {
