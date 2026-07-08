@@ -1,0 +1,76 @@
+import { useState, useEffect } from "react";
+import { Link, NavLink } from "react-router";
+import { Menu, X } from "lucide-react";
+
+const NAV_LINKS = [
+  { to: "/", label: "Home" },
+  { to: "/collections", label: "Collections" },
+  { to: "/store", label: "Store" },
+  { to: "/contact", label: "Contact" },
+  { to: "/story", label: "My Story" },
+];
+
+export function NavBar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handler);
+    return () => window.removeEventListener("scroll", handler);
+  }, []);
+
+  return (
+    <nav className={`nav-bar ${scrolled ? "nav-bar--scrolled" : ""}`}>
+      <div className="nav-bar__inner">
+        <Link to="/" className="nav-bar__logo">
+          JOREN MEDIA
+        </Link>
+
+        {/* Desktop links */}
+        <div className="nav-bar__desktop-links">
+          {NAV_LINKS.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.to === "/"}
+              className={({ isActive }) =>
+                `nav-link ${isActive ? "nav-link--active" : ""}`
+              }
+            >
+              {l.label}
+            </NavLink>
+          ))}
+        </div>
+
+        {/* Mobile toggle */}
+        <button
+          className="nav-bar__mobile-toggle"
+          onClick={() => setOpen(!open)}
+          aria-label="Toggle menu"
+        >
+          {open ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
+
+      {/* Mobile drawer */}
+      {open && (
+        <div className="nav-bar__drawer">
+          {NAV_LINKS.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.to === "/"}
+              onClick={() => setOpen(false)}
+              className={({ isActive }) =>
+                `nav-link nav-link--mobile ${isActive ? "nav-link--active" : ""}`
+              }
+            >
+              {l.label}
+            </NavLink>
+          ))}
+        </div>
+      )}
+    </nav>
+  );
+}

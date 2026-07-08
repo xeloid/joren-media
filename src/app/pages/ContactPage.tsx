@@ -1,0 +1,69 @@
+import { Mail, MapPin, Instagram } from "lucide-react";
+import { SectionLabel } from "../components/shared/SectionLabel";
+import { ContactForm } from "../components/shared/ContactForm";
+
+export function ContactPage() {
+  return (
+    <div className="page-container">
+      <div className="contact-page__grid">
+        {/* Left — info */}
+        <div>
+          <SectionLabel>Contact</SectionLabel>
+          <h1 className="contact-page__heading">Let's Talk</h1>
+          <p className="contact-page__intro">
+            Whether you have a specific project in mind or simply want to discuss
+            what's possible, I'm happy to talk. All enquiries are responded to
+            within 24 hours.
+          </p>
+
+          <div className="contact-page__details">
+            <div className="contact-detail">
+              <div className="contact-detail__icon">
+                <Mail size={14} className="text-accent" />
+              </div>
+              <div>
+                <p className="contact-detail__label">Email</p>
+                <a href="mailto:hello@jorenmedia.com" className="contact-detail__value">
+                  hello@jorenmedia.com
+                </a>
+              </div>
+            </div>
+
+            <div className="contact-detail">
+              <div className="contact-detail__icon">
+                <MapPin size={14} className="text-accent" />
+              </div>
+              <div>
+                <p className="contact-detail__label">Based In</p>
+                <p className="contact-detail__value">Jervis Bay, Australia</p>
+                <p className="contact-detail__sub">Available worldwide</p>
+              </div>
+            </div>
+
+            <div className="contact-detail">
+              <div className="contact-detail__icon">
+                <Instagram size={14} className="text-accent" />
+              </div>
+              <div>
+                <p className="contact-detail__label">Instagram</p>
+                <a
+                  href="https://instagram.com/jorenmedia"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-detail__value"
+                >
+                  @jorenmedia
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Right — form */}
+        <div className="pt-2">
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  );
+}
