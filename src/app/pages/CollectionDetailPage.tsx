@@ -41,9 +41,10 @@ export function CollectionDetailPage() {
         </div>
 
         <div className="collection-detail__actions">
-          <Link to="/store" className="btn-primary inline-flex items-center gap-3">
+          {/* TO DO: Update the link to a request link to the collection's pixieset store*/}
+          {/* <Link to="https://pixieset.com" className="btn-primary inline-flex items-center gap-3">
             <ShoppingBag size={13} /> Shop Prints
-          </Link>
+          </Link>  */}
           <Link to="/contact" className="btn-outline-accent inline-flex items-center gap-3">
             Commission a Shoot
           </Link>

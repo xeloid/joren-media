@@ -9,8 +9,7 @@ export function HeroSection() {
       {/* Background */}
       <div className="hero__bg">
         <img
-          /*src={img("1682686580849-3e7f67df4015", 2400, 1400)}*/
-          src={img_new("hero", "Scuba Diver", 2400, 1400).src}
+          src={img_new("hero", "ScubaDiver", 2400, 1400).src}
           alt="Cathedral light through ocean water"
           className="hero__bg-img"
         />
