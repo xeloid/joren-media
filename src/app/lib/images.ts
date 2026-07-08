@@ -11,7 +11,7 @@ export interface PhotoAsset {
 export const img = (id: string, w: number, h: number): string =>
   `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format`;
 
-const BASE_URL = "/" || import.meta.env.BASE_URL;
+const BASE_URL = import.meta.env.BASE_URL ?? "/";
 
 /** Local image helper — generates absolute path from /public/images/.
  *  - Pass a collection name to resolve from /public/images/collections/{collection}/

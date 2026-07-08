@@ -2,9 +2,11 @@ import { Link } from "react-router";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { SectionLabel } from "../components/shared/SectionLabel";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
-import { COLLECTIONS } from "../data";
+import { useSanityCollections } from "../hooks/useSanityCollections";
 
 export function CollectionsPage() {
+  const { collections } = useSanityCollections();
+
   return (
     <div className="page-container">
       <div className="page-inner">
@@ -15,7 +17,7 @@ export function CollectionsPage() {
         </div>
 
         <div className="collections-grid">
-          {COLLECTIONS.map((col) => (
+          {collections.map((col) => (
             <Link key={col.slug} to={`/collections/${col.slug}`} className="collection-card group">
               <div className="collection-card__frame">
                 <ImageWithFallback

@@ -1,18 +1,20 @@
 import { Link, useParams } from "react-router";
-import { ChevronLeft, ShoppingBag } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { SectionLabel } from "../components/shared/SectionLabel";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
-import { COLLECTIONS } from "../data";
+import { useSanityCollection } from "../hooks/useSanityCollections";
 
 export function CollectionDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const col = COLLECTIONS.find((c) => c.slug === slug);
+  const { collection: col, loading } = useSanityCollection(slug ?? "");
 
-  if (!col) {
+  if (!col && !loading) {
     return (
       <div className="not-found">Collection not found.</div>
     );
   }
+
+  if (!col) return null;
 
   return (
     <div className="page-container">
@@ -41,10 +43,16 @@ export function CollectionDetailPage() {
         </div>
 
         <div className="collection-detail__actions">
-          {/* TO DO: Update the link to a request link to the collection's pixieset store*/}
-          {/* <Link to="https://pixieset.com" className="btn-primary inline-flex items-center gap-3">
-            <ShoppingBag size={13} /> Shop Prints
-          </Link>  */}
+          {col.pixiesetUrl && (
+            <a
+              href={col.pixiesetUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary inline-flex items-center gap-3"
+            >
+              View Client Gallery
+            </a>
+          )}
           <Link to="/contact" className="btn-outline-accent inline-flex items-center gap-3">
             Commission a Shoot
           </Link>
