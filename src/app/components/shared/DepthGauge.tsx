@@ -1,0 +1,70 @@
+import { useState, useEffect } from "react";
+
+interface DepthGaugeProps {
+  /** Maximum depth label shown at the bottom of the gauge (metres) */
+  maxDepth?: number;
+}
+
+/**
+ * Signature element: a diver's depth gauge fixed to the left edge.
+ * The glowing marker descends from 0 m (top of page) to maxDepth (bottom)
+ * as the user scrolls. Hidden on mobile (< 900 px).
+ *
+ * Also sets --scroll-depth (0..1) on :root for the "deep" theme background
+ * colour transition.
+ */
+export function DepthGauge({ maxDepth = 40 }: DepthGaugeProps) {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      const p =
+        scrollable > 0
+          ? Math.min(1, Math.max(0, window.scrollY / scrollable))
+          : 0;
+      setProgress(p);
+      // Drive the deep-mode background colour transition via CSS custom property
+      doc.style.setProperty("--scroll-depth", String(p));
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll(); // initialise on mount
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const depth = (progress * maxDepth).toFixed(1);
+
+  // 9 tick marks evenly spaced from 0 to maxDepth
+  const ticks = Array.from({ length: 9 }, (_, i) =>
+    Math.round((i * maxDepth) / 8)
+  );
+
+  return (
+    <div className="gauge" aria-hidden="true">
+      <div className="gauge__rail">
+        {ticks.map((t) => (
+          <span
+            key={t}
+            className="gauge__tick"
+            style={{ top: `${(t / maxDepth) * 100}%` }}
+          >
+            {t}
+          </span>
+        ))}
+        <span
+          className="gauge__marker"
+          style={{ top: `${progress * 100}%` }}
+        >
+          <span className="gauge__depth">{depth} m</span>
+        </span>
+      </div>
+    </div>
+  );
+}
