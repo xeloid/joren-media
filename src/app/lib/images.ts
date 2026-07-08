@@ -18,9 +18,10 @@ export const img_new = (
   collection: string,
   filename: string,
   w: number,
-  h: number
+  h: number,
+  ext: "jpg" | "png" = "jpg"
 ): PhotoAsset => ({
-  src: `${BASE_URL.replace(/\/$/, "")}/images/collections/${collection}/${filename}.jpg`,
+  src: `${BASE_URL.replace(/\/$/, "")}/images/collections/${collection}/${filename}.${ext}`,
   width: w,
   height: h,
   id: filename,

@@ -1,15 +1,112 @@
 import { img, img_new } from "../lib/images";
 
+// ─── Helper: local image src shorthand ────────────────────────────────────────
+// local(folder, file)    →  /images/collections/folder/file.jpg
+// localPng(folder, file) →  /images/collections/folder/file.png
+const local = (folder: string, file: string) =>
+  img_new(folder, file, 1200, 800).src;
+
+const localPng = (folder: string, file: string) =>
+  img_new(folder, file, 1200, 800, "png").src;
+
 // ─── Collections ──────────────────────────────────────────────────────────────
 
 export const COLLECTIONS = [
   {
     slug: "sydney-weekender-x-woebegone",
-    title: "Sydney Weekender x Woebegone Dive",
+    title: "Sydney Weekender x Woebegone",
     description:
-      "Sydney Weekender teamed up with Woebegone to explore Jervis Bay, search for whales, and swim with seals",
-    cover: img_new("SydneyWeekenderWoebegone", "A7402448", 1200, 800).src,
-    photos: [img_new("SydneyWeekenderWoebegone", "A7402448", 1200, 800).src],
+      "Sydney Weekender teamed up with Woebegone to explore Jervis Bay, search for whales, and swim with seals.",
+    cover: local("SydneyWeekenderWoebegone", "A7402448"),
+    photos: [
+      local("SydneyWeekenderWoebegone", "A7402448"),
+      local("SydneyWeekenderWoebegone", "A7402463"),
+      local("SydneyWeekenderWoebegone", "A7402563"),
+      local("SydneyWeekenderWoebegone", "A7402568"),
+      local("SydneyWeekenderWoebegone", "A7402578"),
+      local("SydneyWeekenderWoebegone", "A7402605"),
+      local("SydneyWeekenderWoebegone", "A7402676-2"),
+      local("SydneyWeekenderWoebegone", "A7402678"),
+      local("SydneyWeekenderWoebegone", "Seal1"),
+      local("SydneyWeekenderWoebegone", "Seal4"),
+    ],
+  },
+  {
+    slug: "woebegone-merch",
+    title: "Woebegone Merch",
+    description:
+      "On-location product shoot for Woebegone's signature merch line.",
+    cover: local("WoebegoneMerch", "A7401589"),
+    photos: [
+      local("WoebegoneMerch", "A7401589"),
+      local("WoebegoneMerch", "A7401594-2"),
+      local("WoebegoneMerch", "A7401619"),
+      local("WoebegoneMerch", "A7401644"),
+      local("WoebegoneMerch", "A7401712"),
+      localPng("WoebegoneMerch", "Leon&drybagedit1"),
+    ],
+  },
+  {
+    slug: "woebegone-merch-boat-shoot",
+    title: "Woebegone Merch — Boat Shoot",
+    description:
+      "Out on the water with the Woebegone crew for their boat-shoot campaign.",
+    cover: local("WoebegoneMerchBoatShoot", "A7401796"),
+    photos: [
+      local("WoebegoneMerchBoatShoot", "A7401796"),
+      local("WoebegoneMerchBoatShoot", "A7401799"),
+      local("WoebegoneMerchBoatShoot", "A7401804-2"),
+      local("WoebegoneMerchBoatShoot", "A7401821"),
+      local("WoebegoneMerchBoatShoot", "A7401829"),
+      local("WoebegoneMerchBoatShoot", "A7401847"),
+      local("WoebegoneMerchBoatShoot", "A7401862"),
+      local("WoebegoneMerchBoatShoot", "A7401872"),
+      local("WoebegoneMerchBoatShoot", "A7401917"),
+      local("WoebegoneMerchBoatShoot", "A7401965"),
+      local("WoebegoneMerchBoatShoot", "A7402035-2"),
+    ],
+  },
+  {
+    slug: "woebegone-winter-collection",
+    title: "Woebegone '26 Winter Collection",
+    description:
+      "Campaign photography for Woebegone's 2026 winter drop.",
+    cover: local("WoebegoneWinterCollection", "A7402862-2"),
+    photos: [
+      local("WoebegoneWinterCollection", "A7402862-2"),
+      local("WoebegoneWinterCollection", "A7402866"),
+      local("WoebegoneWinterCollection", "A7402870"),
+      local("WoebegoneWinterCollection", "A7402914"),
+      local("WoebegoneWinterCollection", "A7402969"),
+      local("WoebegoneWinterCollection", "A7402983"),
+      local("WoebegoneWinterCollection", "A7403008"),
+      local("WoebegoneWinterCollection", "A7403014"),
+      local("WoebegoneWinterCollection", "A7403017"),
+      local("WoebegoneWinterCollection", "A7403020"),
+      local("WoebegoneWinterCollection", "A7403022"),
+      local("WoebegoneWinterCollection", "A7403024"),
+      local("WoebegoneWinterCollection", "A7403026"),
+      local("WoebegoneWinterCollection", "A7403027"),
+      local("WoebegoneWinterCollection", "A7403035"),
+      localPng("WoebegoneWinterCollection", "NaturePhotoCollageinGreenandLightBrownCleanGridStyle-3"),
+      localPng("WoebegoneWinterCollection", "NaturePhotoCollageinGreenandLightBrownCleanGridStyle-4"),
+    ],
+  },
+  {
+    slug: "pippy-girl",
+    title: "Pippy Girl",
+    description:
+      "A personal series — candid moments with Pippy.",
+    cover: local("PippyGirl", "A7401134"),
+    photos: [
+      local("PippyGirl", "A7401134"),
+      local("PippyGirl", "A7401139-2"),
+      local("PippyGirl", "A7401142"),
+      local("PippyGirl", "A7401150"),
+      local("PippyGirl", "A7401152"),
+      local("PippyGirl", "A7401172"),
+      local("PippyGirl", "A7401177"),
+    ],
   },
   {
     slug: "light-depth",
@@ -29,7 +126,7 @@ export const COLLECTIONS = [
   {
     slug: "life-under-the-sea",
     title: "Life Under the Sea",
-    description: "fishy friends :)",
+    description: "Fishy friends :)",
     cover: img("1565643355044-000fbad87cc5", 1200, 800),
     photos: [
       img("1565643355044-000fbad87cc5", 1400, 1000),
@@ -39,30 +136,10 @@ export const COLLECTIONS = [
       img("1682957205538-7ba9957b01a5", 1200, 800),
     ],
   },
-  {
-    slug: "woebegone-merch",
-    title: "Woebegone Merch",
-    description: "click click snapshot",
-    cover: img("1507166763745-bfe008fbb831", 1200, 800),
-    photos: [
-      img("1507166763745-bfe008fbb831", 1400, 1000),
-      img("1604599340287-2042e85a3802", 1200, 900),
-      img("1560537693-d17c10fc668f", 800, 1100),
-      img("1574249292777-391006cfa6c6", 900, 1200),
-      img("1565643355044-000fbad87cc5", 1200, 800),
-    ],
-  },
-  {
-    slug: "woebegone-winter-collection",
-    title: "Woebegone '26 Winter Collection",
-    description: "Woebegone '26 Winter Collection",
-    // TODO: add real image IDs when available
-    cover: "",
-    photos: ["", "", "", ""],
-  },
 ];
 
-export const FEATURED_SLUG = "light-depth";
+// The slug of the collection to feature on the home page
+export const FEATURED_SLUG = "sydney-weekender-x-woebegone";
 
 // ─── Testimonials ─────────────────────────────────────────────────────────────
 
@@ -156,7 +233,7 @@ export const PRODUCTS = [
     id: 7,
     title: "JOREN MEDIA Tee",
     collection: "Merch",
-    image: img("1560537693-d17c10fc668f", 700, 900),
+    image: local("WoebegoneMerch", "A7401619"),
     sizes: ["S", "M", "L", "XL", "XXL"],
     priceFrom: 45,
     type: "merch",
@@ -165,7 +242,7 @@ export const PRODUCTS = [
     id: 8,
     title: "Ocean Depth Hoodie",
     collection: "Merch",
-    image: img("1682686581580-d99b0230064e", 700, 900),
+    image: local("WoebegoneMerch", "A7401644"),
     sizes: ["S", "M", "L", "XL"],
     priceFrom: 85,
     type: "merch",
