@@ -94,8 +94,8 @@ export function useSanityCollections(): {
         }
         // If Sanity returns nothing, keep the static fallback
       })
-      .catch(() => {
-        // Network error or project not yet set up — keep static data
+      .catch((err) => {
+        console.error("[Sanity] collections fetch failed:", err);
       })
       .finally(() => setLoading(false));
   }, []);
@@ -146,9 +146,12 @@ export function useSiteSettings(): {
     sanityClient
       .fetch<SiteSettings | null>(SITE_SETTINGS_QUERY)
       .then((data) => {
+        console.log("[Sanity] siteSettings response:", data);
         if (data) setSettings(data);
       })
-      .catch(() => {})
+      .catch((err) => {
+        console.error("[Sanity] siteSettings fetch failed:", err);
+      })
       .finally(() => setLoading(false));
   }, []);
 

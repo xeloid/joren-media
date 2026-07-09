@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { SectionLabel } from "../../components/shared/SectionLabel";
@@ -5,15 +6,16 @@ import { img_new } from "../../lib/images";
 import { urlFor } from "../../lib/sanity";
 import { useSiteSettings } from "../../hooks/useSanityCollections";
 
-// Local fallback image (already in /public/images/hero/)
+// Local fallback — renders instantly from /public, no network wait
 const FALLBACK_SRC = img_new("hero", "ScubaDiver", 2400, 1400).src;
 
 export function HeroSection() {
   const { settings } = useSiteSettings();
+  const [sanityLoaded, setSanityLoaded] = useState(false);
 
-  const heroSrc = settings?.heroImage
+  const sanitySrc = settings?.heroImage
     ? urlFor(settings.heroImage).width(2400).height(1400).fit("crop").url()
-    : FALLBACK_SRC;
+    : null;
 
   const heroAlt = settings?.heroAlt ?? "Cathedral light through ocean water";
 
@@ -21,11 +23,30 @@ export function HeroSection() {
     <section className="hero">
       {/* Background */}
       <div className="hero__bg">
+        {/* Layer 1: local fallback — always visible instantly */}
         <img
-          src={heroSrc}
+          src={FALLBACK_SRC}
           alt={heroAlt}
           className="hero__bg-img"
+          style={{ position: "absolute", inset: 0 }}
         />
+
+        {/* Layer 2: Sanity image — fades in over the fallback once loaded */}
+        {sanitySrc && (
+          <img
+            src={sanitySrc}
+            alt={heroAlt}
+            className="hero__bg-img"
+            style={{
+              position: "absolute",
+              inset: 0,
+              opacity: sanityLoaded ? 1 : 0,
+              transition: "opacity 0.4s ease-in-out",
+            }}
+            onLoad={() => setSanityLoaded(true)}
+          />
+        )}
+
         <div className="hero__bg-gradient-v" />
         <div className="hero__bg-gradient-h" />
       </div>
