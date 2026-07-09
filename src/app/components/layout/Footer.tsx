@@ -37,9 +37,6 @@ export function Footer() {
         <div>
           <div className="footer__section-label">Get in Touch</div>
           <div className="footer__contact-links">
-            <a href="mailto:johannarenwick.media@gmail.com" className="footer__contact-link">
-              johannarenwick.media@gmail.com
-            </a>
             <a
               href="https://www.instagram.com/jo.renn/"
               target="_blank"
