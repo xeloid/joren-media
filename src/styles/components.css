@@ -383,6 +383,8 @@
   padding-left: 1.5rem;
   padding-right: 1.5rem;
   gap: 1rem;
+  /* Center cards when they don't fill the full width */
+  justify-content: center;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -391,11 +393,13 @@
   display: none;
 }
 
-/* Each card takes exactly 1/4 of the visible track, accounting for 3 gaps */
+/* Each card takes exactly 1/4 of the visible track, accounting for 3 gaps.
+   flex-shrink: 0 keeps cards from squishing; min-width prevents them going too narrow. */
 .carousel-card {
   @apply snap-start flex-shrink-0 text-left cursor-pointer;
   width: calc(25% - 0.75rem);
-  min-width: 220px;
+  min-width: 240px;
+  max-width: 360px;
 }
 
 .carousel-card__frame {
