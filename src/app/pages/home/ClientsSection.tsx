@@ -17,6 +17,13 @@ export function ClientsSection() {
               rel="noopener noreferrer"
               className="clients__item group"
             >
+              {c.logo && (
+                <img
+                  src={c.logo}
+                  alt={c.name}
+                  className="clients__logo"
+                />
+              )}
               <span className="clients__name">{c.name}</span>
             </a>
           ))}

@@ -156,8 +156,16 @@ export const TESTIMONIALS = [
 // ─── Clients ──────────────────────────────────────────────────────────────────
 
 export const CLIENTS = [
-  { name: "Woebegone", url: "https://www.woebegone.com.au/" },
-  { name: "Sydney Weekender", url: "https://sydneyweekender.com.au/" },
+  {
+    name: "Woebegone",
+    url: "https://www.woebegone.com.au/",
+    logo: "/images/logos/woebegone_logo_trans.webp",
+  },
+  {
+    name: "Sydney Weekender",
+    url: "https://sydneyweekender.com.au/",
+    logo: "/images/logos/sydney_weekender_logo_trans.png",
+  },
 ];
 
 // ─── Products ─────────────────────────────────────────────────────────────────

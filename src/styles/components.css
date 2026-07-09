@@ -553,12 +553,30 @@
 
 .clients__item {
   flex: 0 1 calc(25% - 0.75rem); /* 4 per row max */
-  min-width: 160px;
-  @apply flex items-center justify-center py-5 px-3 border border-transparent hover:border-[rgba(11,191,160,0.18)] transition-all duration-300;
+  min-width: 180px;
+  max-width: 280px;
+  @apply flex flex-col items-center justify-center gap-4 py-8 px-6
+         bg-card border border-border/40
+         hover:border-accent/30 hover:bg-[#061a2e]
+         transition-all duration-300;
+}
+
+.clients__logo {
+  height: 52px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  /* Logos are transparent PNGs/WEBPs — tint them to match the site palette */
+  filter: brightness(0) invert(1) opacity(0.75);
+  transition: opacity 0.3s;
+}
+
+.clients__item:hover .clients__logo {
+  filter: brightness(0) invert(1) opacity(1);
 }
 
 .clients__name {
-  @apply text-[11px] tracking-[0.14em] text-muted-foreground transition-colors uppercase text-center;
+  @apply text-[10px] tracking-[0.18em] text-muted-foreground transition-colors uppercase text-center;
   font-family: var(--font-display);
 }
 
