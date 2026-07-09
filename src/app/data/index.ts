@@ -36,6 +36,16 @@ export const COLLECTIONS = [
     ],
   },
   {
+    slug: "sealife",
+    title: "Sealife",
+    description:
+        "A collection of my favourite shots from under the waves",
+    cover: local("Sealife", "WoebegoneBoat-3"),
+    photos: [
+      local("Sealife", "WoebegoneBoat-3"),
+    ],
+  },
+  {
     slug: "woebegone-dive",
     title: "Woebegone Dive",
     description:
