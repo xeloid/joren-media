@@ -539,11 +539,17 @@
   @apply text-center mb-12;
 }
 
+/* Flex-wrap layout: items center themselves, max 4 per row */
 .clients__grid {
-  @apply items-center justify-center grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
 }
 
 .clients__item {
+  flex: 0 1 calc(25% - 0.75rem); /* 4 per row max */
+  min-width: 160px;
   @apply flex items-center justify-center py-5 px-3 border border-transparent hover:border-[rgba(11,191,160,0.18)] transition-all duration-300;
 }
 
@@ -578,8 +584,18 @@
 
 /* ── Collections page ───────────────────────────────────────────────────────── */
 
+/* Flex-wrap layout: items center themselves and fill up to 4 per row.
+   Each card is ~300px wide; gap is 1.5rem. On narrow screens they stack. */
 .collections-grid {
-  @apply grid md:grid-cols-2 lg:grid-cols-3 gap-6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.collections-grid > * {
+  flex: 0 1 calc(25% - 1.125rem); /* 4 per row max */
+  min-width: 260px;
 }
 
 .collection-card {
