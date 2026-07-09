@@ -46,6 +46,13 @@ export function DepthGauge({ maxDepth = 40 }: DepthGaugeProps) {
     Math.round((i * maxDepth) / 8)
   );
 
+  // Inset percentage so ticks/marker never touch the very top or bottom edge.
+  // Matches the padding-top/bottom: 12px on .gauge__rail (height ≈ 58vh ≈ ~580px
+  // on a 1000px screen → 12/580 ≈ 2%). Using a fixed 3% gives comfortable room.
+  const PAD = 3; // percent
+  const range = 100 - PAD * 2;
+  const pct = (ratio: number) => `${PAD + ratio * range}%`;
+
   return (
     <div className="gauge" aria-hidden="true">
       <div className="gauge__rail">
@@ -53,14 +60,14 @@ export function DepthGauge({ maxDepth = 40 }: DepthGaugeProps) {
           <span
             key={t}
             className="gauge__tick"
-            style={{ top: `${(t / maxDepth) * 100}%` }}
+            style={{ top: pct(t / maxDepth) }}
           >
             {t}
           </span>
         ))}
         <span
           className="gauge__marker"
-          style={{ top: `${progress * 100}%` }}
+          style={{ top: pct(progress) }}
         >
           <span className="gauge__depth">{depth} m</span>
         </span>
