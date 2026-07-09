@@ -2,12 +2,17 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jorenmedia-website",
   "compatibility_date": "2026-07-08",
+  // Worker entry point — activates Worker mode so env vars can be set in the dashboard
+  // and so the functions/api/* Pages Functions are picked up.
+  "main": "functions/_worker.ts",
   "observability": {
     "enabled": true
   },
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // Bind static assets so the worker can fall through to them
+    "binding": "ASSETS"
   },
   "compatibility_flags": [
     "nodejs_compat"
