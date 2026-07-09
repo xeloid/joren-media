@@ -398,7 +398,7 @@
    flex-shrink: 0 keeps cards from squishing; min-width prevents them going too narrow. */
 .carousel-card {
   @apply snap-start flex-shrink-0 text-left cursor-pointer;
-  width: calc(25% - 0.75rem);
+  width: calc(30% - 0.30rem);
   min-width: 240px;
   max-width: 360px;
 }
@@ -612,7 +612,7 @@
 .collections-grid {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: left;
   gap: 1.5rem;
 }
 
