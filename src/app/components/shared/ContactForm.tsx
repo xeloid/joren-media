@@ -1,7 +1,10 @@
 import { useRef, useState } from "react";
 
+type Status = "idle" | "sending" | "sent" | "error";
+
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMsg, setErrorMsg] = useState("");
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -11,31 +14,57 @@ export function ContactForm() {
   });
 
   // Time trap: record when the form was first rendered.
-  // TODO: When a backend is added, replace this with an HMAC-signed token
-  //       issued by a /api/form-token endpoint so the timestamp can't be
-  //       forged by a bot that runs the full JS bundle.
   const mountedAt = useRef<number>(Date.now());
 
-  const handle = (e: React.FormEvent) => {
+  const handle = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Honeypot check
+    // Honeypot check — silently succeed
     if (form.website) {
-      setSent(true);
+      setStatus("sent");
       return;
     }
 
-    // Time trap
+    // Time trap — bot filled the form too fast
     const elapsed = Date.now() - mountedAt.current;
     if (elapsed < 4000) {
-      setSent(true);
+      setStatus("sent");
       return;
     }
 
-    setSent(true);
+    setStatus("sending");
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          subject: form.subject,
+          message: form.message,
+          website: form.website,
+        }),
+      });
+
+      if (res.ok) {
+        setStatus("sent");
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setErrorMsg(
+          (data as { error?: string }).error ??
+            "Something went wrong. Please try again."
+        );
+        setStatus("error");
+      }
+    } catch {
+      setErrorMsg("Network error. Please check your connection and try again.");
+      setStatus("error");
+    }
   };
 
-  if (sent) {
+  if (status === "sent") {
     return (
       <div className="contact-form__success">
         <p className="contact-form__success-title">Message received.</p>
@@ -111,8 +140,16 @@ export function ContactForm() {
         />
       </div>
 
-      <button type="submit" className="btn-primary w-full py-4">
-        Send Message
+      {status === "error" && (
+        <p className="text-sm text-red-400 -mb-1">{errorMsg}</p>
+      )}
+
+      <button
+        type="submit"
+        disabled={status === "sending"}
+        className="btn-primary w-full py-4 disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {status === "sending" ? "Sending…" : "Send Message"}
       </button>
     </form>
   );

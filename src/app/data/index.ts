@@ -17,14 +17,14 @@ export const COLLECTIONS = [
     title: "Sydney Weekender x Woebegone",
     description:
       "Sydney Weekender teamed up with Woebegone to explore Jervis Bay, search for whales, and swim with seals.",
-    cover: local("SydneyWeekenderWoebegone", "A7402448"),
+    cover: local("SydneyWeekenderWoebegoneold", "A7402448"),
     photos: [
-      local("SydneyWeekenderWoebegone", "A7402678"),
-      local("SydneyWeekenderWoebegone", "Seal1"),
-      local("SydneyWeekenderWoebegone", "Seal4"),
-      local("SydneyWeekenderWoebegone", "A7402578"),
-      local("SydneyWeekenderWoebegone", "A7402605"),
-      local("SydneyWeekenderWoebegone", "A7402676-2"),
+      local("SydneyWeekenderWoebegoneold", "A7402678"),
+      local("SydneyWeekenderWoebegoneold", "Seal1"),
+      local("SydneyWeekenderWoebegoneold", "Seal4"),
+      local("SydneyWeekenderWoebegoneold", "A7402578"),
+      local("SydneyWeekenderWoebegoneold", "A7402605"),
+      local("SydneyWeekenderWoebegoneold", "A7402676-2"),
     ],
   },
   {
