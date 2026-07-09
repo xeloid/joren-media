@@ -94,7 +94,7 @@ export const COLLECTIONS = [
 ];
 
 // The slug of the collection to feature on the home page
-export const FEATURED_SLUG = "sydney-weekender-x-woebegone";
+export const FEATURED_SLUG = "sydney-weekender";
 
 // ─── Testimonials ─────────────────────────────────────────────────────────────
 
