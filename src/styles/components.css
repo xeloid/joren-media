@@ -384,7 +384,8 @@
   padding-right: 1.5rem;
   gap: 1rem;
   /* Center cards when they don't fill the full width */
-  justify-content: center;
+  justify-content: left;
+  margin-left: 100px;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -552,7 +553,7 @@
 }
 
 .clients__item {
-  flex: 0 1 calc(25% - 0.75rem); /* 4 per row max */
+  flex: 0 1 calc(33% - 0.75rem); /* 4 per row max */
   min-width: 180px;
   max-width: 280px;
   @apply flex flex-col items-center justify-center gap-4 py-8 px-6
