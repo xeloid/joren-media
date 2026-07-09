@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { Instagram } from "lucide-react";
+import { InstagramIcon } from "../shared/InstagramIcon";
 
 const FOOTER_LINKS = [
   ["/", "Home"],
@@ -41,12 +41,12 @@ export function Footer() {
               johannarenwick.media@gmail.com
             </a>
             <a
-              href="https://instagram.com/jorenmedia"
+              href="https://www.instagram.com/jo.renn/"
               target="_blank"
               rel="noopener noreferrer"
               className="footer__contact-link footer__contact-link--icon"
             >
-              <Instagram size={13} /> @jorenmedia
+              <InstagramIcon size={13} /> @jo.renn
             </a>
           </div>
         </div>

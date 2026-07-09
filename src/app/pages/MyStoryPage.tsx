@@ -10,8 +10,8 @@ export function MyStoryPage() {
         <SectionLabel>Coming Soon</SectionLabel>
         <h1 className="story-page__heading">My Story</h1>
         <p className="story-page__body">
-          A personal account of twenty years beneath the surface and the moments
-          that shaped a life devoted to capturing movement and life. Coming soon.
+          A personal account of my experiences beneath the surface
+          that shaped a passion of documenting memories and wildlife that I see. Coming soon.
         </p>
         <Link to="/contact" className="story-page__link">
           Get in Touch <ArrowRight size={11} />

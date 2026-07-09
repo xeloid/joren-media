@@ -46,7 +46,7 @@ export const COLLECTIONS = [
       localPng("WoebegoneMerch", "Leon&drybagedit1"),
     ],
   },
-  {
+  /*{
     slug: "woebegone-merch-boat-shoot",
     title: "Woebegone Merch — Boat Shoot",
     description:
@@ -91,7 +91,7 @@ export const COLLECTIONS = [
       localPng("WoebegoneWinterCollection", "NaturePhotoCollageinGreenandLightBrownCleanGridStyle-3"),
       localPng("WoebegoneWinterCollection", "NaturePhotoCollageinGreenandLightBrownCleanGridStyle-4"),
     ],
-  },
+  },*/
   {
     slug: "pippy-girl",
     title: "Pippy Girl",
@@ -108,6 +108,7 @@ export const COLLECTIONS = [
       local("PippyGirl", "A7401177"),
     ],
   },
+    /*
   {
     slug: "light-depth",
     title: "Light & Depth",
@@ -135,7 +136,7 @@ export const COLLECTIONS = [
       img("1570367364062-4ab01ebf0954", 900, 1200),
       img("1682957205538-7ba9957b01a5", 1200, 800),
     ],
-  },
+  },*/
 ];
 
 // The slug of the collection to feature on the home page
@@ -145,20 +146,14 @@ export const FEATURED_SLUG = "sydney-weekender-x-woebegone";
 
 export const TESTIMONIALS = [
   {
-    quote:
-      "Joren is the best photographer you can find. She'll capture the moments that matter and fishies love herrrrr.",
-    name: "Bridget Renwick",
-    role: "Renwick Household, Australia",
-  },
-  {
-    quote: "Working with Joren was extraordinary. Breathtaking work.",
-    name: "Some Guy",
-    role: "Senior Editor, Sydney Weekender",
-  },
-  {
-    quote: "We love Jo, she puts her heart and soul into everything she does.",
-    name: "Lara/Dylan",
-    role: "Woebegone, Jervis Bay",
+    quote: "Working with Jo from Jo Ren Media has been one of the best investments we've made for our business. She has helped us completely level up our brand, making our marketing feel more streamlined, professional and visually consistent across every platform.\n" +
+        "Jo has captured stunning, high-quality images of our experiences both above and below the surface. She has an incredible ability to tell the story of what we do through photography, creating authentic images that truly represent the Woebegone brand and the experiences we offer.\n" +
+        "She has also photographed our retail products for our website, online shop and social media, giving everything a polished and cohesive look. On top of that, she's created beautiful reels and short videos, interviewed us about the important aspects of our business, and helped communicate our mission in a way that feels genuine and engaging.\n" +
+        "One of the things I appreciate most is how comfortable Jo makes you feel in front of the camera. She has such a calm, encouraging presence that instantly puts you at ease and builds your confidence. At the same time, she's incredibly efficient—she knows exactly what she's looking for, captures the shots quickly, and keeps everything moving without ever making it feel rushed.\n" +
+        "We've had so many people comment on the quality of our photos, videos and social media presence, and that is a direct reflection of Jo's talent, creativity and hard work.\n" +
+        "I couldn't recommend Jo Ren Media highly enough. If you're looking for someone who truly understands branding, storytelling and creating content that connects with people, she's the person to call.",
+    name: "Lara & Dylan Boag",
+    role: "Woebegone Dive, Jervis Bay",
   },
 ];
 
@@ -167,9 +162,6 @@ export const TESTIMONIALS = [
 export const CLIENTS = [
   { name: "Woebegone", url: "https://www.woebegone.com.au/" },
   { name: "Sydney Weekender", url: "https://sydneyweekender.com.au/" },
-  { name: "PADI Worldwide", url: "https://padi.com" },
-  { name: "Ocean Conservancy", url: "https://oceanconservancy.org" },
-  { name: "WWF Marine", url: "https://wwf.org" },
 ];
 
 // ─── Products ─────────────────────────────────────────────────────────────────

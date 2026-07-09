@@ -34,13 +34,13 @@ export function HeroSection() {
         <div className="hero__text">
           <SectionLabel>Over &amp; Underwater Photography</SectionLabel>
           <h1 className="hero__heading">
-            Jo Ren
+            JoRen
             <br />
             Media
           </h1>
           <p className="hero__body">
             {settings?.heroTagline ??
-              "Where silence becomes image — capturing the hidden world beneath the surface, one breath at a time."}
+              "Where silence becomes image, capturing the hidden world beneath the surface, one breath at a time."}
           </p>
           <div className="hero__actions">
             <Link to="/collections" className="btn-primary inline-flex items-center gap-3">

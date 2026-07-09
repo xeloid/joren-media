@@ -31,16 +31,12 @@ export function AboutSection() {
           </h2>
           <div className="about__body">
             <p>
-              Based in Jervis Bay, my whole life revolved around the sea — no
-              matter where I would go I would always return to the ocean. I am
-              now dedicated to documenting life's most extraordinary moments,
-              from within the ocean to the shores and the skies.
+              Based in Jervis Bay,
+              I feel compelled to use my work to help protect the sea, documenting sharing
+              stories and moments from beneath.
             </p>
             <p>
-              My work has appeared in Woebegone and Sydney Weekender campaigns.
-              A certified diver and underwater cinematographer, I combine a deep
-              understanding of the ocean with an instinct for the decisive
-              moment.
+              My photography work has appeared in Woebegone and Sydney Weekender campaigns.
             </p>
             <p>
               Available for editorial assignments, conservation campaigns, resort
