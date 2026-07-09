@@ -13,81 +13,58 @@ const localPng = (folder: string, file: string) =>
 
 export const COLLECTIONS = [
   {
-    slug: "sydney-weekender-x-woebegone",
-    title: "Sydney Weekender x Woebegone",
+    slug: "sydney-weekender",
+    title: "Sydney Weekender",
     description:
-      "Sydney Weekender teamed up with Woebegone to explore Jervis Bay, search for whales, and swim with seals.",
-    cover: local("SydneyWeekenderWoebegoneold", "A7402448"),
+      "Sydney Weekender teamed up with Woebegone to explore Jervis Bay, searching for whales and swimming with seals.",
+    cover: local("SydneyWeekenderWoebegone", "WoebegoneBoat"),
     photos: [
-      local("SydneyWeekenderWoebegoneold", "A7402678"),
-      local("SydneyWeekenderWoebegoneold", "Seal1"),
-      local("SydneyWeekenderWoebegoneold", "Seal4"),
-      local("SydneyWeekenderWoebegoneold", "A7402578"),
-      local("SydneyWeekenderWoebegoneold", "A7402605"),
-      local("SydneyWeekenderWoebegoneold", "A7402676-2"),
+      local("SydneyWeekenderWoebegone", "WoebegoneBoat"),
+      local("SydneyWeekenderWoebegone", "seal2"),
+      local("SydneyWeekenderWoebegone", "seal3"),
+      local("SydneyWeekenderWoebegone", "WoebegoneBoat-4"),
+      local("SydneyWeekenderWoebegone", "WoebegoneBoat-8"),
+      local("SydneyWeekenderWoebegone", "WoebegoneBoat-7"),
+      local("SydneyWeekenderWoebegone", "WoebegoneBoat-2"),
+      local("SydneyWeekenderWoebegone", "WoebegoneBoat-3"),
+      local("SydneyWeekenderWoebegone", "WoebegoneBoat-5"),
+      local("SydneyWeekenderWoebegone", "WoebegoneBoat-6"),
+      local("SydneyWeekenderWoebegone", "WoebegoneBoat-9"),
+      local("SydneyWeekenderWoebegone", "WoebegoneBoat-7"),
+      local("SydneyWeekenderWoebegone", "WoebegoneBoat-7"),
+
     ],
   },
   {
-    slug: "woebegone-merch",
-    title: "Woebegone Merch",
+    slug: "woebegone-dive",
+    title: "Woebegone Dive",
     description:
       "On-location product shoot for Woebegone's signature merch line.",
-    cover: local("WoebegoneMerch", "A7401589"),
+    cover: local("WoebegoneDiveShopProducts", "A7401917"),
     photos: [
-      local("WoebegoneMerch", "A7401589"),
-      local("WoebegoneMerch", "A7401594-2"),
-      local("WoebegoneMerch", "A7401619"),
-      local("WoebegoneMerch", "A7401644"),
-      local("WoebegoneMerch", "A7401712"),
-      localPng("WoebegoneMerch", "Leon&drybagedit1"),
-    ],
-  },
-  /*{
-    slug: "woebegone-merch-boat-shoot",
-    title: "Woebegone Merch — Boat Shoot",
-    description:
-      "Out on the water with the Woebegone crew for their boat-shoot campaign.",
-    cover: local("WoebegoneMerchBoatShoot", "A7401796"),
-    photos: [
-      local("WoebegoneMerchBoatShoot", "A7401796"),
-      local("WoebegoneMerchBoatShoot", "A7401799"),
-      local("WoebegoneMerchBoatShoot", "A7401804-2"),
-      local("WoebegoneMerchBoatShoot", "A7401821"),
-      local("WoebegoneMerchBoatShoot", "A7401829"),
-      local("WoebegoneMerchBoatShoot", "A7401847"),
-      local("WoebegoneMerchBoatShoot", "A7401862"),
-      local("WoebegoneMerchBoatShoot", "A7401872"),
-      local("WoebegoneMerchBoatShoot", "A7401917"),
-      local("WoebegoneMerchBoatShoot", "A7401965"),
-      local("WoebegoneMerchBoatShoot", "A7402035-2"),
+      local("WoebegoneDiveShopProducts", ""),
     ],
   },
   {
-    slug: "woebegone-winter-collection",
-    title: "Woebegone '26 Winter Collection",
+    slug: "jervis-bay-diving",
+    title: "Jervis Bay Diving",
     description:
-      "Campaign photography for Woebegone's 2026 winter drop.",
-    cover: local("WoebegoneWinterCollection", "A7402862-2"),
+        "Exploring Jervis Bay under the surface\n",
+    cover: local("AprilScubaPhotos", "WoebegoneBoatCliffs"),
     photos: [
-      local("WoebegoneWinterCollection", "A7402862-2"),
-      local("WoebegoneWinterCollection", "A7402866"),
-      local("WoebegoneWinterCollection", "A7402870"),
-      local("WoebegoneWinterCollection", "A7402914"),
-      local("WoebegoneWinterCollection", "A7402969"),
-      local("WoebegoneWinterCollection", "A7402983"),
-      local("WoebegoneWinterCollection", "A7403008"),
-      local("WoebegoneWinterCollection", "A7403014"),
-      local("WoebegoneWinterCollection", "A7403017"),
-      local("WoebegoneWinterCollection", "A7403020"),
-      local("WoebegoneWinterCollection", "A7403022"),
-      local("WoebegoneWinterCollection", "A7403024"),
-      local("WoebegoneWinterCollection", "A7403026"),
-      local("WoebegoneWinterCollection", "A7403027"),
-      local("WoebegoneWinterCollection", "A7403035"),
-      localPng("WoebegoneWinterCollection", "NaturePhotoCollageinGreenandLightBrownCleanGridStyle-3"),
-      localPng("WoebegoneWinterCollection", "NaturePhotoCollageinGreenandLightBrownCleanGridStyle-4"),
+      local("AprilScubaPhotos", ""),
     ],
-  },*/
+  },
+  {
+    slug: "seaside-scoops",
+    title: "Seaside Scoops",
+    description:
+        "Photoshoot with Seaside Scoops, a mobile gelato and sorbet trike based in Shoalhaven",
+    cover: local("SeasideScoops", "A7400506"),
+    photos: [
+      local("SeasideScoops", ""),
+    ],
+  },
   {
     slug: "pippy-girl",
     title: "Pippy Girl",
@@ -104,35 +81,6 @@ export const COLLECTIONS = [
       local("PippyGirl", "A7401177"),
     ],
   },
-    /*
-  {
-    slug: "light-depth",
-    title: "Light & Depth",
-    description:
-      "Where sunlight fractures through the surface and divine columns pierce the indigo deep — a cathedral built by water.",
-    cover: img("1682686580849-3e7f67df4015", 1200, 800),
-    photos: [
-      img("1682686580849-3e7f67df4015", 1400, 1000),
-      img("1682686581660-3693f0c588d2", 1200, 900),
-      img("1682686581580-d99b0230064e", 800, 1100),
-      img("1682687980918-3c2149a8f110", 900, 1200),
-      img("1682957205538-7ba9957b01a5", 1200, 800),
-      img("1570367364062-4ab01ebf0954", 1000, 700),
-    ],
-  },
-  {
-    slug: "life-under-the-sea",
-    title: "Life Under the Sea",
-    description: "Fishy friends :)",
-    cover: img("1565643355044-000fbad87cc5", 1200, 800),
-    photos: [
-      img("1565643355044-000fbad87cc5", 1400, 1000),
-      img("1560537693-d17c10fc668f", 1200, 900),
-      img("1682686581580-d99b0230064e", 800, 1100),
-      img("1570367364062-4ab01ebf0954", 900, 1200),
-      img("1682957205538-7ba9957b01a5", 1200, 800),
-    ],
-  },*/
 ];
 
 // The slug of the collection to feature on the home page
