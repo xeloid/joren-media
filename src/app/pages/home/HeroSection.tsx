@@ -34,7 +34,7 @@ export function HeroSection() {
         <div className="hero__text">
           <SectionLabel>Over &amp; Underwater Photography</SectionLabel>
           <h1 className="hero__heading">
-            JoRen
+            Jo Ren
             <br />
             Media
           </h1>

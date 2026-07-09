@@ -23,8 +23,8 @@ export function ContactPage() {
               </div>
               <div>
                 <p className="contact-detail__label">Email</p>
-                <a href="mailto:hello@jorenmedia.com" className="contact-detail__value">
-                  hello@jorenmedia.com
+                <a href="mailto:johannarenwick.media@gmail.com" className="contact-detail__value">
+                  johannarenwick.media@gmail.com
                 </a>
               </div>
             </div>
