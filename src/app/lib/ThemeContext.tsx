@@ -12,17 +12,23 @@ const ThemeContext = createContext<ThemeContextValue>({
   setTheme: () => {},
 });
 
+// True only in the browser. During the SSG build this is false, so we never
+// touch localStorage/document while rendering on the server.
+const isBrowser = typeof window !== "undefined";
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => {
+    if (!isBrowser) return "ocean";
     return (localStorage.getItem("joren-theme") as Theme) ?? "ocean";
   });
 
   const setTheme = (t: Theme) => {
     setThemeState(t);
-    localStorage.setItem("joren-theme", t);
+    if (isBrowser) localStorage.setItem("joren-theme", t);
   };
 
   useEffect(() => {
+    if (!isBrowser) return;
     const root = document.documentElement;
     root.classList.remove("theme-ocean", "theme-light", "theme-deep");
     root.classList.add(`theme-${theme}`);

@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { SectionLabel } from "../../components/shared/SectionLabel";
 import { img_new } from "../../lib/images";
-import { urlFor } from "../../lib/sanity";
+import { buildHeroImageUrl } from "../../lib/heroImage";
 import { useSiteSettings } from "../../hooks/useSanityCollections";
 
 // Local fallback — renders instantly from /public, no network wait
@@ -13,9 +13,10 @@ export function HeroSection() {
   const { settings } = useSiteSettings();
   const [sanityLoaded, setSanityLoaded] = useState(false);
 
-  const sanitySrc = settings?.heroImage
-    ? urlFor(settings.heroImage).width(2400).height(1400).fit("crop").url()
-    : null;
+  // Build the URL with the SAME helper the preload <link> uses (vite.config.ts)
+  // so the browser reuses the already-preloaded image instead of re-downloading.
+  const heroRef = settings?.heroImage?.asset?._ref;
+  const sanitySrc = heroRef ? buildHeroImageUrl(heroRef, 2400, 1400) : null;
 
   const heroAlt = settings?.heroAlt ?? "Cathedral light through ocean water";
 
