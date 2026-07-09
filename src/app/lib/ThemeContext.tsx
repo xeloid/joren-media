@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-export type Theme = "ocean" | "light" | "deep";
+export type Theme = "ocean" /*| "light" | "deep"*/;
 
 interface ThemeContextValue {
   theme: Theme;
@@ -24,8 +24,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove("theme-ocean", "theme-light", "theme-deep");
-    root.classList.add(`theme-${theme}`);
+    //root.classList.remove("theme-ocean", "theme-light", "theme-deep");
+    //root.classList.add(`theme-${theme}`);
   }, [theme]);
 
   return (

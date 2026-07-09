@@ -40,7 +40,7 @@ export function FeaturedCollectionSection() {
           </div>
           <div className="featured__mosaic-bottom group">
             <ImageWithFallback
-              src={col.photos[3]}
+              src={col.photos[2]}
               alt={`${col.title} — detail`}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
             />
@@ -49,7 +49,7 @@ export function FeaturedCollectionSection() {
 
         {/* Second row — three equal */}
         <div className="featured__mosaic-row">
-          {col.photos.slice(2, 5).map((src, i) => (
+          {col.photos.slice(3, 6).map((src, i) => (
             <div key={i} className="featured__mosaic-cell group">
               <ImageWithFallback
                 src={src}

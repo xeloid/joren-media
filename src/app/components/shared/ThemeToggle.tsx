@@ -2,8 +2,8 @@ import { useTheme, type Theme } from "../../lib/ThemeContext";
 
 const THEMES: { value: Theme; label: string; icon: string }[] = [
   { value: "ocean", label: "Ocean", icon: "◉" },
-  { value: "light", label: "Light", icon: "○" },
-  { value: "deep", label: "Deep", icon: "●" },
+  //{ value: "light", label: "Light", icon: "○" },
+  //{ value: "deep", label: "Deep", icon: "●" },
 ];
 
 export function ThemeToggle() {
