@@ -767,8 +767,24 @@
 
 /* ── Contact page ───────────────────────────────────────────────────────────── */
 
+.contact-page {
+  @apply relative overflow-hidden;
+}
+
+.contact-page__bg {
+  @apply absolute inset-0 z-0;
+}
+
+.contact-page__bg-img {
+  @apply w-full h-full object-cover opacity-30;
+}
+
+.contact-page__bg-overlay {
+  @apply absolute inset-0 bg-gradient-to-t from-[#03111f] via-[#03111f]/65 to-[#03111f]/95;
+}
+
 .contact-page__grid {
-  @apply max-w-7xl mx-auto grid md:grid-cols-2 gap-20 lg:gap-32 items-start;
+  @apply max-w-7xl mx-auto grid md:grid-cols-2 gap-20 lg:gap-32 items-start relative z-10;
 }
 
 .contact-page__heading {
@@ -805,6 +821,15 @@
   @apply text-xs text-muted-foreground mt-0.5;
 }
 
+/* Light theme variant for contact page background */
+.theme-light .contact-page__bg-img {
+  @apply opacity-15;
+}
+
+.theme-light .contact-page__bg-overlay {
+  @apply bg-gradient-to-t from-[#f4f8f7] via-[#f4f8f7]/90 to-[#f4f8f7]/95;
+}
+
 /* ── Depth Gauge ────────────────────────────────────────────────────────────── */
 
 .gauge {
@@ -816,6 +841,16 @@
   /* Below navbar (z-50 = 50) and modals, but above page content */
   z-index: 20;
   pointer-events: none;
+  /* Soft background for better visibility */
+  padding: 0 20px 0 8px;
+  margin-left: -8px;
+  background: linear-gradient(to right, 
+    rgba(3, 17, 31, 0.75) 0%, 
+    rgba(3, 17, 31, 0.65) 50%, 
+    rgba(3, 17, 31, 0) 100%
+  );
+  backdrop-filter: blur(4px);
+  border-radius: 2px;
 }
 
 .gauge__rail {
@@ -872,6 +907,15 @@
   letter-spacing: 0.12em;
   color: var(--color-accent);
   white-space: nowrap;
+}
+
+/* Light theme variant */
+.theme-light .gauge {
+  background: linear-gradient(to right, 
+    rgba(244, 248, 247, 0.85) 0%, 
+    rgba(244, 248, 247, 0.7) 50%, 
+    rgba(244, 248, 247, 0) 100%
+  );
 }
 
 @media (max-width: 900px) {

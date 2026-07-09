@@ -38,13 +38,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return json({ error: "Invalid JSON" }, 400);
   }
 
-  const { name, email, subject, message, website } = body;
-
-  // ── Honeypot check ─────────────────────────────────────────────────────────
-  if (website) {
-    // Silently succeed so bots don't know they were caught
-    return json({ ok: true });
-  }
+  const { name, email, subject, message } = body;
 
   // ── Basic validation ───────────────────────────────────────────────────────
   if (!name?.trim() || !email?.trim() || !message?.trim()) {

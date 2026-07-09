@@ -44,7 +44,7 @@ export function ContactForm() {
           email: form.email,
           subject: form.subject,
           message: form.message,
-          website: form.website,
+          // Note: honeypot field is intentionally excluded from API request
         }),
       });
 
