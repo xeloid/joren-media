@@ -1,4 +1,5 @@
-import { Mail, MapPin, Instagram } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+import { InstagramIcon } from "../components/shared/InstagramIcon";
 import { SectionLabel } from "../components/shared/SectionLabel";
 import { ContactForm } from "../components/shared/ContactForm";
 
@@ -42,17 +43,17 @@ export function ContactPage() {
 
             <div className="contact-detail">
               <div className="contact-detail__icon">
-                <Instagram size={14} className="text-accent" />
+                <InstagramIcon size={14} className="text-accent" />
               </div>
               <div>
                 <p className="contact-detail__label">Instagram</p>
                 <a
-                  href="https://instagram.com/jorenmedia"
+                  href="https://www.instagram.com/jo.renn/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="contact-detail__value"
                 >
-                  @jorenmedia
+                  @jo.renn
                 </a>
               </div>
             </div>
