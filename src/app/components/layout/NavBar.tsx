@@ -24,7 +24,12 @@ export function NavBar() {
     <nav className={`nav-bar ${scrolled ? "nav-bar--scrolled" : ""}`}>
       <div className="nav-bar__inner">
         <Link to="/" className="nav-bar__logo">
-          JO REN MEDIA
+          {/*<img
+            src="/images/logos/JoRenMedia_Logo.png" 
+            alt="Jo Ren Media" 
+            className="nav-bar__logo-img"
+          />*/}
+          <span>JO REN MEDIA</span>
         </Link>
 
         {/* Desktop links */}

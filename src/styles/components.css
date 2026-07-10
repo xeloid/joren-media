@@ -162,8 +162,14 @@
 }
 
 .nav-bar__logo {
-  @apply text-[1.05rem] tracking-[0.3em] text-foreground font-light;
+  @apply text-[1.05rem] tracking-[0.3em] text-foreground font-light flex items-center gap-3;
   font-family: var(--font-display);
+}
+
+.nav-bar__logo-img {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
 }
 
 .nav-bar__desktop-links {
@@ -336,13 +342,13 @@
   .about__grid {
     @apply grid-cols-1 gap-8;
   }
-  
+
   .about__image-wrap {
     @apply order-first max-w-sm mx-auto;
   }
-  
+
   .about__image-frame {
-    @apply aspect-square;
+    display: none;
   }
 }
 
@@ -1044,7 +1050,7 @@
 }
 
 .story-page__inner {
-  @apply text-center py-24 max-w-4xl mx-auto relative z-10;
+  @apply text-center py-24 max-w-2xl mx-auto relative z-10;
 }
 
 .story-page__accent-top {
