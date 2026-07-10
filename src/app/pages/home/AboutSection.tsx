@@ -12,7 +12,7 @@ export function AboutSection() {
         <div className="about__image-wrap">
           <div className="about__image-frame">
             <ImageWithFallback
-              src={img_new("hero", "JoWithSeal", 2400, 1400).src}
+              src={img_new("hero", "JoWithSeal_Me", 2400, 1600).src}
               alt="Joren diving in the deep ocean"
               className="w-full h-full object-cover"
             />
@@ -25,9 +25,7 @@ export function AboutSection() {
         <div>
           <SectionLabel>About</SectionLabel>
           <h2 className="about__heading">
-            A Life Below
-            <br />
-            the Surface
+            Hey, I'm Jo :)
           </h2>
           <div className="about__body">
             <p>

@@ -163,12 +163,17 @@ export const FEATURED_SLUG = "sydney-weekender";
 
 export const TESTIMONIALS = [
   {
-    quote: "Working with Jo from Jo Ren Media has been one of the best investments we've made for our business. She has helped us completely level up our brand, making our marketing feel more streamlined, professional and visually consistent across every platform.\n\n\n" +
-        "Jo has captured stunning, high-quality images of our experiences both above and below the surface. She has an incredible ability to tell the story of what we do through photography, creating authentic images that truly represent the Woebegone brand and the experiences we offer.\n\n\n" +
-        "She has also photographed our retail products for our website, online shop and social media, giving everything a polished and cohesive look. On top of that, she's created beautiful reels and short videos, interviewed us about the important aspects of our business, and helped communicate our mission in a way that feels genuine and engaging.\n\n\n" +
-        "One of the things I appreciate most is how comfortable Jo makes you feel in front of the camera. She has such a calm, encouraging presence that instantly puts you at ease and builds your confidence. At the same time, she's incredibly efficient—she knows exactly what she's looking for, captures the shots quickly, and keeps everything moving without ever making it feel rushed.\n\n\n" +
-        "We've had so many people comment on the quality of our photos, videos and social media presence, and that is a direct reflection of Jo's talent, creativity and hard work.\n" +
-        "I couldn't recommend Jo Ren Media highly enough. If you're looking for someone who truly understands branding, storytelling and creating content that connects with people, she's the person to call.",
+    quote: `Working with Jo from Jo Ren Media has been one of the best investments we've made for our business. She has helped us completely level up our brand, making our marketing feel more streamlined, professional and visually consistent across every platform.
+        
+        \n Jo has captured stunning, high-quality images of our experiences both above and below the surface. She has an incredible ability to tell the story of what we do through photography, creating authentic images that truly represent the Woebegone brand and the experiences we offer.
+        
+        She has also photographed our retail products for our website, online shop and social media, giving everything a polished and cohesive look. On top of that, she's created beautiful reels and short videos, interviewed us about the important aspects of our business, and helped communicate our mission in a way that feels genuine and engaging.
+        
+        One of the things I appreciate most is how comfortable Jo makes you feel in front of the camera. She has such a calm, encouraging presence that instantly puts you at ease and builds your confidence. At the same time, she's incredibly efficient—she knows exactly what she's looking for, captures the shots quickly, and keeps everything moving without ever making it feel rushed.
+        
+        We've had so many people comment on the quality of our photos, videos and social media presence, and that is a direct reflection of Jo's talent, creativity and hard work.
+        
+        I couldn't recommend Jo Ren Media highly enough. If you're looking for someone who truly understands branding, storytelling and creating content that connects with people, she's the person to call.`,
     name: "Lara & Dylan Boag",
     role: "Woebegone Dive, Jervis Bay",
   },

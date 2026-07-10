@@ -6,7 +6,6 @@ import { ContactForm } from "../components/shared/ContactForm";
 export function ContactPage() {
   return (
     <div className="page-container contact-page">
-      {/* Background image with fade */}
       <div className="contact-page__bg">
         <img 
           src="/images/collections/SydneyWeekenderWoebegone/WoebegoneBoat-12.jpg" 

@@ -332,6 +332,20 @@
   @apply max-w-7xl mx-auto grid md:grid-cols-2 gap-16 lg:gap-24 items-center;
 }
 
+@media (max-width: 900px) {
+  .about__grid {
+    @apply grid-cols-1 gap-8;
+  }
+  
+  .about__image-wrap {
+    @apply order-first max-w-sm mx-auto;
+  }
+  
+  .about__image-frame {
+    @apply aspect-square;
+  }
+}
+
 .about__image-wrap {
   @apply relative order-last md:order-first;
 }
@@ -392,6 +406,12 @@
 
 .carousel-section__track::-webkit-scrollbar {
   display: none;
+}
+
+@media (max-width: 900px) {
+  .carousel-section__track {
+    margin-left: 20px;
+  }
 }
 
 /* Each card takes exactly 1/4 of the visible track, accounting for 3 gaps.
@@ -927,11 +947,104 @@
 /* ── My Story page ──────────────────────────────────────────────────────────── */
 
 .story-page {
-  @apply pt-28 min-h-screen flex items-center justify-center px-6;
+  @apply pt-28 min-h-screen flex items-center justify-center px-6 relative overflow-hidden;
+}
+
+.story-bubbles {
+  @apply absolute inset-0 pointer-events-none;
+}
+
+.story-bubble {
+  @apply absolute rounded-full overflow-hidden opacity-20;
+  transition: opacity 0.3s ease;
+}
+
+.story-bubble:hover {
+  @apply opacity-30;
+}
+
+.story-bubble__img {
+  @apply w-full h-full object-cover;
+}
+
+/* Bubble sizes */
+.story-bubble--small {
+  width: 120px;
+  height: 120px;
+}
+
+.story-bubble--medium {
+  width: 180px;
+  height: 180px;
+}
+
+.story-bubble--large {
+  width: 240px;
+  height: 240px;
+}
+
+/* Bubble positions */
+.story-bubble--top-left {
+  top: 10%;
+  left: 5%;
+  animation: float 20s ease-in-out infinite;
+}
+
+.story-bubble--top-right {
+  top: 15%;
+  right: 8%;
+  animation: float 25s ease-in-out infinite 2s;
+}
+
+.story-bubble--middle-left {
+  top: 40%;
+  left: 3%;
+  animation: float 22s ease-in-out infinite 4s;
+}
+
+.story-bubble--middle-right {
+  top: 45%;
+  right: 5%;
+  animation: float 24s ease-in-out infinite 1s;
+}
+
+.story-bubble--bottom-left {
+  bottom: 15%;
+  left: 8%;
+  animation: float 23s ease-in-out infinite 3s;
+}
+
+.story-bubble--bottom-right {
+  bottom: 20%;
+  right: 10%;
+  animation: float 21s ease-in-out infinite 5s;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px);
+  }
+  50% {
+    transform: translateY(-10px) translateX(-10px);
+  }
+  75% {
+    transform: translateY(-15px) translateX(5px);
+  }
+}
+
+/* Hide bubbles on mobile */
+@media (max-width: 900px) {
+  .story-bubbles {
+    display: none;
+  }
 }
 
 .story-page__inner {
-  @apply max-w-2xl text-center py-24;
+  @apply text-center py-24 max-w-4xl mx-auto relative z-10;
 }
 
 .story-page__accent-top {
@@ -945,7 +1058,7 @@
 }
 
 .story-page__body {
-  @apply text-muted-foreground leading-relaxed text-sm max-w-sm mx-auto mb-12;
+  @apply text-muted-foreground leading-relaxed text-sm mx-auto mb-12;
 }
 
 .story-page__link {
