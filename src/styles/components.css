@@ -811,6 +811,7 @@
 
 .contact-page__grid {
   @apply max-w-7xl mx-auto grid md:grid-cols-2 gap-20 lg:gap-32 items-start relative z-10;
+  align-items: anchor-center;
 }
 
 .contact-page__heading {

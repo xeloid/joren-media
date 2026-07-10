@@ -25,7 +25,13 @@ export function ContactPage() {
             what's possible, I'm happy to talk. All enquiries are responded to
             within 24 hours.
           </p>
-
+        <p>
+          <h2> Are you a small business in Jervis Bay? </h2>
+        </p>
+        <p className="contact-page__intro">
+          <br/>
+          Chat to me for a special discount offer on my services! :)
+        </p>
           <div className="contact-page__details">
             <div className="contact-detail">
               <div className="contact-detail__icon">
