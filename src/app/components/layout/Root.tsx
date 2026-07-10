@@ -9,7 +9,6 @@ export function Root() {
       {/* Scrolls window to top on every route change */}
       <ScrollRestoration />
       <NavBar />
-      <DepthGauge maxDepth={40} />
       <Outlet />
       <Footer />
     </div>

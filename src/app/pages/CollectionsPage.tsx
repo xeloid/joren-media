@@ -11,9 +11,9 @@ export function CollectionsPage() {
     <div className="page-container">
       <div className="page-inner">
         <div className="page-header">
-          <SectionLabel>Work</SectionLabel>
+          <SectionLabel>My Work</SectionLabel>
           <h1 className="page-title">Collections</h1>
-          <p className="page-subtitle">Moments captured into series that matter.</p>
+          <p className="page-subtitle"></p>
         </div>
 
         <div className="collections-grid">
@@ -47,14 +47,6 @@ export function CollectionsPage() {
             past client expecting delivery of your photos, check your email for
             your personalised gallery link.
           </p>
-          <a
-            href="https://pixieset.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pixieset-note__link"
-          >
-            Access Client Gallery <ExternalLink size={11} />
-          </a>
         </div>
       </div>
     </div>

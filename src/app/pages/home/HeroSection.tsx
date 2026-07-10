@@ -32,7 +32,7 @@ export function HeroSection() {
 
       <div className="hero__content">
         <div className="hero__text">
-          <SectionLabel>Documenting Life, Above &amp; Below the Surface</SectionLabel>
+          <SectionLabel>Over &amp; Underwater Photography</SectionLabel>
           <h1 className="hero__heading">
             JoRen
             <br />
@@ -44,7 +44,7 @@ export function HeroSection() {
           </p>
           <div className="hero__actions">
             <Link to="/collections" className="btn-primary inline-flex items-center gap-3">
-              Explore Work <ArrowRight size={13} />
+              Explore My Work <ArrowRight size={13} />
             </Link>
             <Link to="/contact" className="btn-text">
               Commission a Shoot
