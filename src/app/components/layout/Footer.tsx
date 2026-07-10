@@ -14,10 +14,9 @@ export function Footer() {
       <div className="footer__grid">
         {/* Brand */}
         <div>
-          <div className="footer__brand">JOREN MEDIA</div>
+          <div className="footer__brand">JO REN MEDIA</div>
           <p className="footer__tagline">
-            Capturing the silence and splendour beneath the surface. Available
-            for commercial, editorial, and private commissions worldwide.
+            Available for commercial, editorial, and private commissions worldwide.
           </p>
         </div>
 
