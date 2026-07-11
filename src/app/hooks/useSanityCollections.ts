@@ -8,6 +8,11 @@ import {
 } from "../lib/sanity";
 import { COLLECTIONS as STATIC_COLLECTIONS, FEATURED_SLUG } from "../data";
 
+// ─── Feature flag ─────────────────────────────────────────────────────────────
+// Set to true when you're ready to connect Sanity CMS.
+// While false, all hooks return static data immediately with no API calls.
+const SANITY_ENABLED = false;
+
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export interface SanityPhoto {
@@ -85,6 +90,10 @@ export function useSanityCollections(): {
   const [fromSanity, setFromSanity] = useState(false);
 
   useEffect(() => {
+    if (!SANITY_ENABLED) {
+      setLoading(false);
+      return;
+    }
     sanityClient
       .fetch<SanityCollection[]>(COLLECTIONS_QUERY)
       .then((data) => {
@@ -119,6 +128,10 @@ export function useSanityCollection(slug: string): {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!SANITY_ENABLED) {
+      setLoading(false);
+      return;
+    }
     sanityClient
       .fetch<SanityCollection | null>(COLLECTION_BY_SLUG_QUERY, { slug })
       .then((data) => {
@@ -143,6 +156,10 @@ export function useSiteSettings(): {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!SANITY_ENABLED) {
+      setLoading(false);
+      return;
+    }
     sanityClient
       .fetch<SiteSettings | null>(SITE_SETTINGS_QUERY)
       .then((data) => {
