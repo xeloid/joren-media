@@ -10,7 +10,7 @@
  */
 
 interface Env {
-  RESEND_API_KEY: string;
+  RESEND_API_KEY_PROD: string;
   TO_EMAIL?: string;
   ASSETS: { fetch: typeof fetch };
 }
@@ -71,7 +71,7 @@ async function handleContactForm(request: Request, env: Env): Promise<Response> 
     }
 
     // Check for API key
-    if (!env.RESEND_API_KEY) {
+    if (!env.RESEND_API_KEY_PROD) {
       console.error('RESEND_API_KEY is not set');
       return jsonResponse({ error: 'Server configuration error.' }, 500);
     }
@@ -92,7 +92,7 @@ async function handleContactForm(request: Request, env: Env): Promise<Response> 
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${env.RESEND_API_KEY}`,
+        'Authorization': `Bearer ${env.RESEND_API_KEY_PROD}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(emailBody),

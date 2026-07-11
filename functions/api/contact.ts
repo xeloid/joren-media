@@ -5,14 +5,14 @@
  * via the Resend API (https://resend.com).
  *
  * Required environment variable (set in Cloudflare Pages dashboard):
- *   RESEND_API_KEY  — your Resend API key (starts with "re_")
+ *   RESEND_API_KEY_PROD  — your Resend API key (starts with "re_")
  *
  * Optional environment variable:
  *   TO_EMAIL        — override the recipient address (defaults to johannarenwick.media@gmail.com)
  */
 
 interface Env {
-  RESEND_API_KEY: string;
+  RESEND_API_KEY_PROD: string;
   TO_EMAIL?: string;
 }
 
@@ -64,7 +64,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   // ── Send via Resend ────────────────────────────────────────────────────────
   const to = env.TO_EMAIL ?? "johannarenwick.media@gmail.com";
-  const apiKey = env.RESEND_API_KEY;
+  const apiKey = env.RESEND_API_KEY_PROD;
 
   if (!apiKey) {
     console.error("RESEND_API_KEY is not set");
