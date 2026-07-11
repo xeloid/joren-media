@@ -1,10 +1,14 @@
 import { img, img_new } from "../lib/images";
 
 // ─── Helper: local image src shorthand ────────────────────────────────────────
-// local(folder, file)    →  /images/collections/folder/file.jpg
+// local(folder, file)    →  /images/collections/folder/file.jpg  (full size)
+// thumb(folder, file)    →  /images/collections/folder/thumbnails/file.jpg (600px)
 // localPng(folder, file) →  /images/collections/folder/file.png
 const local = (folder: string, file: string) =>
   img_new(folder, file, 1200, 800).src;
+
+const thumb = (folder: string, file: string) =>
+  img_new(folder, file, 600, 400, "jpg", true).src;
 
 const localPng = (folder: string, file: string) =>
   img_new(folder, file, 1200, 800, "png").src;
@@ -17,7 +21,7 @@ export const COLLECTIONS = [
     title: "Sydney Weekender",
     description:
       "Sydney Weekender teamed up with Woebegone to explore Jervis Bay, searching for whales and swimming with seals.",
-    cover: local("SydneyWeekenderWoebegone", "WoebegoneBoat"),
+    cover: thumb("SydneyWeekenderWoebegone", "WoebegoneBoat"),
     photos: [
       local("SydneyWeekenderWoebegone", "WoebegoneBoat"),
       local("SydneyWeekenderWoebegone", "seal2"),
@@ -41,7 +45,7 @@ export const COLLECTIONS = [
     title: "Sealife",
     description:
         "A collection of my favourite shots from under the waves",
-    cover: local("Sealife", "Sealife_1"),
+    cover: thumb("Sealife", "Sealife_1"),
     photos: [
       local("Sealife", "Sealife_1"),
       local("Sealife", "Sealife_2"),
@@ -73,7 +77,7 @@ export const COLLECTIONS = [
     title: "Woebegone Dive",
     description:
       "On-location product shoot for Woebegone's signature merch line.",
-    cover: local("WoebegoneDiveShopProducts", "A7401917"),
+    cover: thumb("WoebegoneDiveShopProducts", "A7401917"),
     photos: [
       local("WoebegoneDiveShopProducts", "A7401917"),
       local("WoebegoneDiveShopProducts", "A7401619"),
@@ -99,7 +103,7 @@ export const COLLECTIONS = [
     title: "Jervis Bay Diving",
     description:
         "Exploring Jervis Bay under the surface\n",
-    cover: local("AprilScubaPhotos", "WoebegoneBoatCliffs"),
+    cover: thumb("AprilScubaPhotos", "WoebegoneBoatCliffs"),
     photos: [
       local("AprilScubaPhotos", "WoebegoneBoatCliffs"),
       local("AprilScubaPhotos", "Al and Seals"),
@@ -118,7 +122,7 @@ export const COLLECTIONS = [
     title: "Seaside Scoops",
     description:
         "Photoshoot with Seaside Scoops, a mobile gelato and sorbet trike based in Shoalhaven",
-    cover: local("SeasideScoops", "A7400506"),
+    cover: thumb("SeasideScoops", "A7400506"),
     photos: [
       local("SeasideScoops", "A7400506"),
       local("SeasideScoops", "A7400451"),
@@ -144,7 +148,7 @@ export const COLLECTIONS = [
     title: "Pippy Girl",
     description:
       "A personal series — candid moments with Pippy.",
-    cover: local("PippyGirl", "A7401134"),
+    cover: thumb("PippyGirl", "A7401134"),
     photos: [
       local("PippyGirl", "A7401134"),
       local("PippyGirl", "A7401139-2"),

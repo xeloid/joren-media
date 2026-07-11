@@ -101,7 +101,7 @@
 }
 
 .floating-bubble {
-  @apply fixed rounded-full overflow-hidden opacity-60;
+  @apply fixed rounded-full overflow-hidden opacity-90;
   width: 100px;
   height: 100px;
   bottom: -120px;
@@ -695,7 +695,7 @@
 }
 
 .home-contact__body {
-  @apply text-muted-foreground text-sm leading-relaxed max-w-2xl mx-auto;
+  @apply text-muted-foreground text-sm leading-relaxed max-w-2xl mx-auto mt-4;
 }
 
 /* Light theme variant for home contact background */
@@ -1038,7 +1038,7 @@
 }
 
 .story-bubble {
-  @apply absolute rounded-full overflow-hidden opacity-20;
+  @apply absolute rounded-full overflow-hidden opacity-60;
   transition: opacity 0.3s ease;
   pointer-events: auto;
   user-select: none;
