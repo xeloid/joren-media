@@ -101,7 +101,11 @@ async function handleContactForm(request: Request, env: Env): Promise<Response> 
     if (!res.ok) {
       const detail = await res.text();
       console.error('Resend error:', res.status, detail);
-      return jsonResponse({ error: 'Failed to send email. Please try again.' }, 502);
+      // Return more detailed error for debugging
+      return jsonResponse({ 
+        error: 'Failed to send email. Please try again.',
+        debug: `Resend API returned ${res.status}: ${detail}`
+      }, 502);
     }
 
     return jsonResponse({ ok: true });
