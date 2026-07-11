@@ -45,13 +45,6 @@ export function AboutSection() {
                 have
                 shaped my journey behind the camera.</p>
               <br/>
-              <p> If my work resonates with you, I'd love to hear about your next project.
-                I offer photography and videography both above and below the surface. From underwater adventures and
-                meaningful moments to brand photography, merchandise, tourism campaigns, business social media content
-                and
-                visual storytelling that connects with your audience.</p>
-              <br/>
-              Feel free to get in touch, I’d be thrilled to help bring your story to life.
             </p>
           </div>
           <Link to="/story" className="btn-text-underline inline-flex items-center gap-2 mt-9">
