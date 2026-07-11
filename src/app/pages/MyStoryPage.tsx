@@ -8,11 +8,11 @@ export function MyStoryPage() {
   // Sealife bubble images
   const bubbles = [
     { src: img_new("Sealife", "P1010025", 300, 300).src, size: "medium", position: "top-left" },
-    { src: img_new("Sealife", "WoebegoneBoat-5", 200, 200).src, size: "large", position: "top-right" },
-    { src: img_new("Sealife", "WoebegoneBoat-8", 150, 150).src, size: "large", position: "middle-left" },
+    { src: img_new("Sealife", "Sealife_1", 200, 200).src, size: "large", position: "top-right" },
+    { src: img_new("Sealife", "Sealife_2", 150, 150).src, size: "large", position: "middle-left" },
     { src: img_new("Sealife", "P1010353-4", 180, 180).src, size: "medium", position: "middle-right" },
     { src: img_new("Sealife", "P1010103", 120, 120).src, size: "small", position: "bottom-left" },
-    { src: img_new("Sealife", "WoebegoneBoat-3", 160, 160).src, size: "medium", position: "bottom-right" },
+    { src: img_new("Sealife", "Sealife_3", 160, 160).src, size: "medium", position: "bottom-right" },
   ];
 
   return (
