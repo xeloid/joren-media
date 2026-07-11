@@ -12,10 +12,15 @@ const NAV_LINKS = [
 
 export function NavBar() {
   const [scrolled, setScrolled] = useState(false);
+  const [nearBottom, setNearBottom] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 50);
+    const handler = () => {
+      setScrolled(window.scrollY > 50);
+      // Hide ocean button after scrolling past the hero/top section (~1 viewport height)
+      setNearBottom(window.scrollY > window.innerHeight * 0.8);
+    };
     window.addEventListener("scroll", handler);
     return () => window.removeEventListener("scroll", handler);
   }, []);
@@ -46,12 +51,12 @@ export function NavBar() {
               {l.label}
             </NavLink>
           ))}
-          <ThemeToggle />
+          {!nearBottom && <ThemeToggle />}
         </div>
 
         {/* Mobile: theme toggle + hamburger */}
         <div className="flex items-center gap-3 md:hidden">
-          <ThemeToggle />
+          {!nearBottom && <ThemeToggle />}
           <button
             className="nav-bar__mobile-toggle"
             onClick={() => setOpen(!open)}

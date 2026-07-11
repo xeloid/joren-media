@@ -49,7 +49,7 @@ export function Footer() {
       </div>
 
       <div className="footer__bottom">
-        <span>© 2026 Joren Media. All rights reserved.</span>
+        <span>© 2026 Jo Ren Media. All rights reserved.</span>
         <span className="footer__bottom-label">Over &amp; Underwater Photography</span>
       </div>
     </footer>

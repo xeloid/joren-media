@@ -84,7 +84,7 @@
 /* ── Theme Toggle ───────────────────────────────────────────────────────────── */
 
 .theme-toggle {
-  @apply flex items-center gap-1.5 text-[11px] tracking-[0.18em] uppercase text-muted-foreground hover:text-accent transition-colors duration-200 border border-transparent hover:border-accent/25 px-2.5 py-1.5;
+  @apply flex items-center gap-1.5 text-[11px] tracking-[0.18em] uppercase text-muted-foreground hover:text-accent transition-all duration-300 border border-transparent hover:border-accent/25 px-2.5 py-1.5;
 }
 
 .theme-toggle__icon {
@@ -93,6 +93,53 @@
 
 .theme-toggle__label {
   @apply hidden sm:inline;
+}
+
+/* Floating bubbles from theme toggle */
+.floating-bubbles-container {
+  @apply fixed inset-0 pointer-events-none z-40;
+}
+
+.floating-bubble {
+  @apply fixed rounded-full overflow-hidden opacity-60;
+  width: 100px;
+  height: 100px;
+  bottom: -120px;
+  animation: floatUp 6s linear forwards;
+  pointer-events: none;
+}
+
+.floating-bubble__img {
+  @apply w-full h-full object-cover;
+}
+
+@keyframes floatUp {
+  0% {
+    bottom: -120px;
+    opacity: 0;
+    transform: rotate(-20deg);
+  }
+  10% {
+    opacity: 0.6;
+  }
+  25% {
+    transform: rotate(20deg);
+  }
+  50% {
+    transform: rotate(-20deg);
+  }
+  75% {
+    transform: rotate(20deg);
+  }
+  90% {
+    opacity: 0.4;
+    transform: rotate(-15deg);
+  }
+  100% {
+    bottom: 110vh;
+    opacity: 0;
+    transform: rotate(20deg);
+  }
 }
 
 /* Light theme overrides for hard-coded dark colours in components */
@@ -526,6 +573,10 @@
   @apply min-h-[240px] flex flex-col items-center justify-center;
 }
 
+.testimonials__quote-wrap--boxed {
+  @apply border border-[rgba(11,191,160,0.15)] bg-[#041628]/40 px-12 py-10 rounded-sm;
+}
+
 .testimonials__quote {
   @apply font-light leading-relaxed text-foreground/90 italic mb-8 max-w-3xl;
   font-family: var(--font-display);
@@ -538,6 +589,10 @@
 
 .testimonials__name {
   @apply text-foreground/80;
+}
+
+.testimonials__read-more {
+  @apply text-[11px] tracking-[0.2em] uppercase text-accent hover:text-foreground transition-colors mt-6 border-b border-accent/30 hover:border-accent pb-px;
 }
 
 .testimonials__controls {
@@ -610,11 +665,23 @@
 /* ── Home Contact ───────────────────────────────────────────────────────────── */
 
 .home-contact {
-  @apply py-32 px-6;
+  @apply py-32 px-6 relative overflow-hidden;
+}
+
+.home-contact__bg {
+  @apply absolute inset-0 z-0;
+}
+
+.home-contact__bg-img {
+  @apply w-full h-full object-cover opacity-30;
+}
+
+.home-contact__bg-overlay {
+  @apply absolute inset-0 bg-gradient-to-t from-[#03111f] via-[#03111f]/80 to-[#03111f]/95;
 }
 
 .home-contact__inner {
-  @apply max-w-2xl mx-auto;
+  @apply max-w-2xl mx-auto relative z-10;
 }
 
 .home-contact__header {
@@ -629,6 +696,15 @@
 
 .home-contact__body {
   @apply text-muted-foreground text-sm leading-relaxed max-w-2xl mx-auto;
+}
+
+/* Light theme variant for home contact background */
+.theme-light .home-contact__bg-img {
+  @apply opacity-15;
+}
+
+.theme-light .home-contact__bg-overlay {
+  @apply bg-gradient-to-t from-[#f4f8f7] via-[#f4f8f7]/90 to-[#f4f8f7]/95;
 }
 
 /* ── Collections page ───────────────────────────────────────────────────────── */
@@ -964,10 +1040,18 @@
 .story-bubble {
   @apply absolute rounded-full overflow-hidden opacity-20;
   transition: opacity 0.3s ease;
+  pointer-events: auto;
+  user-select: none;
 }
 
 .story-bubble:hover {
   @apply opacity-30;
+}
+
+.story-bubble--dragging {
+  @apply opacity-40;
+  z-index: 100;
+  animation: none !important;
 }
 
 .story-bubble__img {
@@ -990,11 +1074,22 @@
   height: 240px;
 }
 
+.story-bubble--xlarge {
+  width: 360px;
+  height: 360px;
+}
+
 /* Bubble positions */
 .story-bubble--top-left {
   top: 10%;
   left: 5%;
   animation: float 20s ease-in-out infinite;
+}
+
+.story-bubble--top-middle {
+  top: 10%;
+  right: 40%;
+  animation: float 21s ease-in-out infinite 1s;
 }
 
 .story-bubble--top-right {

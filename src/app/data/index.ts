@@ -166,7 +166,7 @@ export const TESTIMONIALS = [
   {
     quote: `Working with Jo from Jo Ren Media has been one of the best investments we've made for our business. She has helped us completely level up our brand, making our marketing feel more streamlined, professional and visually consistent across every platform.
         
-        \n Jo has captured stunning, high-quality images of our experiences both above and below the surface. She has an incredible ability to tell the story of what we do through photography, creating authentic images that truly represent the Woebegone brand and the experiences we offer.
+        Jo has captured stunning, high-quality images of our experiences both above and below the surface. She has an incredible ability to tell the story of what we do through photography, creating authentic images that truly represent the Woebegone brand and the experiences we offer.
         
         She has also photographed our retail products for our website, online shop and social media, giving everything a polished and cohesive look. On top of that, she's created beautiful reels and short videos, interviewed us about the important aspects of our business, and helped communicate our mission in a way that feels genuine and engaging.
         
@@ -175,8 +175,8 @@ export const TESTIMONIALS = [
         We've had so many people comment on the quality of our photos, videos and social media presence, and that is a direct reflection of Jo's talent, creativity and hard work.
         
         I couldn't recommend Jo Ren Media highly enough. If you're looking for someone who truly understands branding, storytelling and creating content that connects with people, she's the person to call.`,
-    name: "Lara & Dylan Boag",
-    role: "Woebegone Dive, Jervis Bay",
+    name: "Lara Boag",
+    role: "Woebegone Dive Owner, Jervis Bay",
   },
 ];
 
@@ -184,7 +184,7 @@ export const TESTIMONIALS = [
 
 export const CLIENTS = [
   {
-    name: "Woebegone",
+    name: "Woebegone Dive",
     url: "https://www.woebegone.com.au/",
     logo: "/images/logos/woebegone_logo_trans.webp",
   },
