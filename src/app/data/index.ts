@@ -197,7 +197,7 @@ export const CLIENTS = [
 
 // ─── Products ─────────────────────────────────────────────────────────────────
 
-export const PRODUCTS = [
+/*export const PRODUCTS = [
   {
     id: 1,
     title: "Cathedral Light",
@@ -271,3 +271,4 @@ export const PRODUCTS = [
     type: "merch",
   },
 ];
+*/
