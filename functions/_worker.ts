@@ -79,7 +79,7 @@ async function handleContactForm(request: Request, env: Env): Promise<Response> 
     // Send email via Resend
     const to = env.TO_EMAIL ?? 'johannarenwick.media@gmail.com';
     const emailBody = {
-      from: 'JoRen Media Contact Form <onboarding@resend.dev>',
+      from: 'JoRen Media Contact Form <johannarenwick.media@gmail.com>',
       to: [to],
       reply_to: email.trim(),
       subject: subject?.trim()
