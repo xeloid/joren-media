@@ -1,4 +1,4 @@
-import { useState } from "react";
+/*import { useState } from "react";
 import { Link } from "react-router";
 import { ShoppingBag } from "lucide-react";
 import { SectionLabel } from "../components/shared/SectionLabel";
@@ -73,4 +73,4 @@ export function StorePage() {
       </div>
     </div>
   );
-}
+}*/

@@ -1,4 +1,4 @@
-import { ImageWithFallback } from "../figma/ImageWithFallback";
+/*import { ImageWithFallback } from "../figma/ImageWithFallback";
 import { PRODUCTS } from "../../data";
 
 interface ProductCardProps {
@@ -56,3 +56,4 @@ export function ProductCard({
     </div>
   );
 }
+*/
