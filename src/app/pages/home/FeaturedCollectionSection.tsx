@@ -53,7 +53,7 @@ export function FeaturedCollectionSection() {
             <div key={i} className="featured__mosaic-cell group">
               <ImageWithFallback
                 src={src}
-                alt={`${col.title} — photo ${i + 3}`}
+                alt={`${col.title} - photo ${i + 3}`}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
             </div>

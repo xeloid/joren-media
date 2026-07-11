@@ -35,7 +35,7 @@ export function CollectionDetailPage() {
             <div key={i} className="masonry-gallery__item group">
               <ImageWithFallback
                 src={src}
-                alt={`${col.title} — photograph ${i + 1}`}
+                alt={`${col.title} - photograph ${i + 1}`}
                 className="w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
             </div>

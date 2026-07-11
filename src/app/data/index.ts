@@ -147,7 +147,7 @@ export const COLLECTIONS = [
     slug: "pippy-girl",
     title: "Pippy Girl",
     description:
-      "A personal series — candid moments with Pippy.",
+      "A personal series of candid moments with Pippy.",
     cover: thumb("PippyGirl", "A7401134"),
     photos: [
       local("PippyGirl", "A7401134"),
@@ -174,7 +174,7 @@ export const TESTIMONIALS = [
         
         She has also photographed our retail products for our website, online shop and social media, giving everything a polished and cohesive look. On top of that, she's created beautiful reels and short videos, interviewed us about the important aspects of our business, and helped communicate our mission in a way that feels genuine and engaging.
         
-        One of the things I appreciate most is how comfortable Jo makes you feel in front of the camera. She has such a calm, encouraging presence that instantly puts you at ease and builds your confidence. At the same time, she's incredibly efficient—she knows exactly what she's looking for, captures the shots quickly, and keeps everything moving without ever making it feel rushed.
+        One of the things I appreciate most is how comfortable Jo makes you feel in front of the camera. She has such a calm, encouraging presence that instantly puts you at ease and builds your confidence. At the same time, she's incredibly efficient; she knows exactly what she's looking for, captures the shots quickly, and keeps everything moving without ever making it feel rushed.
         
         We've had so many people comment on the quality of our photos, videos and social media presence, and that is a direct reflection of Jo's talent, creativity and hard work.
         
