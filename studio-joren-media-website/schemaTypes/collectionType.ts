@@ -1,4 +1,4 @@
-import { defineField, defineType } from "sanity";
+/*import { defineField, defineType } from "sanity";
 
 export const collectionType = defineType({
   name: "collection",
@@ -93,3 +93,4 @@ export const collectionType = defineType({
     },
   },
 });
+*/
