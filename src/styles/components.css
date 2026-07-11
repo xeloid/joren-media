@@ -628,7 +628,7 @@
 }
 
 .home-contact__body {
-  @apply text-muted-foreground text-sm leading-relaxed max-w-sm mx-auto;
+  @apply text-muted-foreground text-sm leading-relaxed max-w-2xl mx-auto;
 }
 
 /* ── Collections page ───────────────────────────────────────────────────────── */
