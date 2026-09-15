@@ -2,7 +2,7 @@
 
 A professional photography and videography portfolio website for Jo Ren Media, showcasing underwater, brand, and lifestyle photography.
 
-🌐 **Live site:** [jorenmedia.com.au](https://jorenmedia-website.pages.dev)
+🌐 **Live site:** [jorenmedia.com.au](https://jorenmedia.com.au/)
 
 ---
 
