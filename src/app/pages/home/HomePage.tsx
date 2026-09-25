@@ -9,8 +9,10 @@ import {DepthGauge} from "@/app/components/shared/DepthGauge.tsx";
 
 export function HomePage() {
   return (
-    <>
-        <DepthGauge maxDepth={40} />
+    /* .home-page scopes the depth-gauge clearance styles to this page only —
+       the DepthGauge is not rendered anywhere else. */
+    <div className="home-page">
+      <DepthGauge maxDepth={40} />
       <HeroSection />
       <AboutSection />
       <CollectionsCarouselSection />
@@ -18,6 +20,6 @@ export function HomePage() {
       <TestimonialsSection />
       <ClientsSection />
       <HomeContactSection />
-    </>
+    </div>
   );
 }

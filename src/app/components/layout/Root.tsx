@@ -1,7 +1,6 @@
 import { Outlet, ScrollRestoration } from "react-router";
 import { NavBar } from "./NavBar";
 import { Footer } from "./Footer";
-import { DepthGauge } from "../shared/DepthGauge";
 
 export function Root() {
   return (
