@@ -21,7 +21,10 @@ npm run dev        # local dev server
 npm run build      # build to dist/
 npm run preview    # build and run with the Worker
 npm run typecheck
+npm test           # Vitest: contact worker and collection data
 ```
+
+CI (`.github/workflows/ci.yml`) runs the type check, tests and build on every pull request.
 
 ## Deployment
 
