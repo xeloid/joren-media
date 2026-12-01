@@ -160,6 +160,15 @@
   background: linear-gradient(to right, rgba(244,248,247,0.8) 0%, transparent 60%);
 }
 
+.theme-light .nav-bar {
+  background: linear-gradient(
+    to left,
+    rgba(244, 248, 247, 0.88) 0%,
+    rgba(244, 248, 247, 0.55) 40%,
+    rgba(244, 248, 247, 0) 100%
+  );
+}
+
 .theme-light .nav-bar--scrolled {
   background: rgba(244, 248, 247, 0.96);
   border-bottom-color: rgba(7, 184, 154, 0.15);
@@ -197,11 +206,21 @@
 /* ── NavBar ─────────────────────────────────────────────────────────────────── */
 
 .nav-bar {
-  @apply fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent;
+  @apply fixed top-0 left-0 right-0 z-50 transition-all duration-500;
+  /* Dark gradient from right covers the nav links area on load so they are
+     always legible against the hero image, even before the user scrolls. */
+  background: linear-gradient(
+    to left,
+    rgba(3, 17, 31, 0.82) 0%,
+    rgba(3, 17, 31, 0.55) 40%,
+    rgba(3, 17, 31, 0) 100%
+  );
 }
 
 .nav-bar--scrolled {
-  @apply bg-[#03111f]/96 backdrop-blur-sm border-b border-[rgba(8,140,200,0.15)];
+  background: rgba(3, 17, 31, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(8, 140, 200, 0.15);
 }
 
 .nav-bar__inner {
@@ -447,12 +466,12 @@
 
 .carousel-section__track {
   @apply flex overflow-x-auto snap-x snap-mandatory pb-4;
-  padding-left: 1.5rem;
+  padding-left: 4.5rem;
   padding-right: 1.5rem;
   gap: 1rem;
   /* Center cards when they don't fill the full width */
   justify-content: left;
-  margin-left: 100px;
+  margin-left: 400px;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -941,11 +960,10 @@
   top: 50%;
   transform: translateY(-50%);
   height: 58vh;
-  /* Below navbar (z-50 = 50) and modals, but above page content */
-  z-index: 20;
+  /* Same z-level as page content — sits alongside rather than on top */
+  z-index: 1;
   pointer-events: none;
-  /* Soft background for better visibility */
-  padding: 0 20px 0 8px;
+  padding: 24px 20px 24px 8px;
   margin-left: -8px;
   background: linear-gradient(to right, 
     rgba(3, 17, 31, 0.75) 0%, 
@@ -1169,4 +1187,46 @@
 
 .story-page__accent-bottom {
   @apply w-px h-20 bg-gradient-to-t from-transparent to-accent/40 mx-auto mt-12;
+}
+
+/* ── Depth-gauge clearance (home page only) ──────────────────────────────────
+   The DepthGauge is rendered ONLY on the home page (<div class="home-page">).
+
+   Gauge footprint measured from the viewport's left edge:
+     left offset      clamp(10px, 2vw, 28px)   → up to  28px
+   + rail + ticks + the "00.0 m" depth readout → about  70px
+   ────────────────────────────────────────────────────────────
+     total                                      about  98px  → reserve 110px
+
+   Rather than a hard 900–1400px breakpoint, the padding is computed so it
+   fades out smoothly as the viewport grows:
+
+     calc(110px - (100vw - 80rem) / 2)
+
+   80rem (1280px) is the max-w-7xl content width, so (100vw - 80rem) / 2 is
+   the natural gutter the centred container already provides. Once that gutter
+   reaches 110px (≈1500px viewport) the extra padding drops to the normal
+   1.5rem. clamp() caps it at 110px so narrow screens never over-indent.
+
+   IMPORTANT: this block must stay at the END of the file. These selectors are
+   more specific (0,2,0) than the base rules, but the base rules use Tailwind's
+   `@apply px-6` which compiles to `padding-inline` — placing this last also
+   guarantees it wins on source order. */
+
+@media (min-width: 900px) {
+  .home-page .hero__content,
+  .home-page .about,
+  .home-page .carousel-section__header,
+  .home-page .featured,
+  .home-page .testimonials,
+  .home-page .clients,
+  .home-page .home-contact {
+    padding-left: clamp(1.5rem, calc(110px - (100vw - 80rem) / 2), 110px);
+  }
+
+  /* The carousel track is offset with margin, not padding, so it keeps its
+     own internal 1.5rem scroll padding. */
+  .home-page .carousel-section__track {
+    margin-left: clamp(1.5rem, calc(110px - (100vw - 80rem) / 2), 110px);
+  }
 }
