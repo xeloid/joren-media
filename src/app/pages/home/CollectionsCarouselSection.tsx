@@ -2,12 +2,13 @@ import { useRef } from "react";
 import { useNavigate } from "react-router";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { SectionLabel } from "../../components/shared/SectionLabel";
-import { ImageWithFallback } from "../../components/figma/ImageWithFallback";
-import { COLLECTIONS } from "../../data";
+import { ImageWithFallback } from "../../components/shared/ImageWithFallback";
+import { useSanityCollections } from "../../hooks/useSanityCollections";
 
 export function CollectionsCarouselSection() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const collections = useSanityCollections();
 
   const scroll = (dir: "left" | "right") => {
     if (!scrollRef.current) return;
@@ -45,7 +46,7 @@ export function CollectionsCarouselSection() {
       </div>
 
       <div ref={scrollRef} className="carousel-section__track">
-        {COLLECTIONS.map((col) => (
+        {collections.map((col) => (
           <button
             key={col.slug}
             onClick={() => navigate(`/collections/${col.slug}`)}

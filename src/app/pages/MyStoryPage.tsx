@@ -1,98 +1,74 @@
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
-import React, { useState, useRef } from "react";
 import { SectionLabel } from "../components/shared/SectionLabel";
-import {ImageWithFallback} from "@/app/components/figma/ImageWithFallback.tsx";
-import {img_new} from "@/app/lib/images.ts";
+import { ImageWithFallback } from "../components/shared/ImageWithFallback";
+import { collectionThumb, heroImage } from "../lib/images";
 
 interface Bubble {
   src: string;
-  size: string;
+  size: "small" | "medium" | "large" | "xlarge";
   position: string;
 }
 
+const BUBBLES: Bubble[] = [
+  { src: collectionThumb("Sealife", "P1010025"), size: "medium", position: "top-left" },
+  { src: collectionThumb("Sealife", "Sealife_1"), size: "large", position: "top-right" },
+  { src: collectionThumb("Sealife", "Sealife_2"), size: "large", position: "middle-left" },
+  { src: collectionThumb("Sealife", "P1010353-4"), size: "medium", position: "middle-right" },
+  { src: collectionThumb("Sealife", "P1010103"), size: "small", position: "bottom-left" },
+  { src: collectionThumb("Sealife", "Sealife_4"), size: "medium", position: "bottom-right" },
+  { src: heroImage("LilHanni"), size: "xlarge", position: "top-middle" },
+];
+
+/** A bubble that can be dragged with mouse or touch and springs back when released. */
 function DraggableBubble({ bubble }: { bubble: Bubble }) {
-  const [isDragging, setIsDragging] = useState(false);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const bubbleRef = useRef<HTMLDivElement>(null);
-  const startPosRef = useRef({ x: 0, y: 0 });
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
+  const start = useRef({ x: 0, y: 0 });
 
-  const handleMouseDown = (e: React.MouseEvent) => {
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     e.preventDefault();
-    setIsDragging(true);
-    const rect = bubbleRef.current?.getBoundingClientRect();
-    if (rect) {
-      startPosRef.current = {
-        x: e.clientX - position.x,
-        y: e.clientY - position.y,
-      };
-    }
+    e.currentTarget.setPointerCapture(e.pointerId);
+    start.current = { x: e.clientX, y: e.clientY };
+    setDragging(true);
   };
 
-  const handleMouseMove = (e: MouseEvent) => {
-    if (isDragging) {
-      const newX = e.clientX - startPosRef.current.x;
-      const newY = e.clientY - startPosRef.current.y;
-      setPosition({ x: newX, y: newY });
-    }
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging) return;
+    setOffset({ x: e.clientX - start.current.x, y: e.clientY - start.current.y });
   };
 
-  const handleMouseUp = () => {
-    if (isDragging) {
-      setIsDragging(false);
-      setPosition({ x: 0, y: 0 });
-    }
+  const release = () => {
+    setDragging(false);
+    setOffset({ x: 0, y: 0 });
   };
-
-  React.useEffect(() => {
-    if (isDragging) {
-      window.addEventListener('mousemove', handleMouseMove);
-      window.addEventListener('mouseup', handleMouseUp);
-      return () => {
-        window.removeEventListener('mousemove', handleMouseMove);
-        window.removeEventListener('mouseup', handleMouseUp);
-      };
-    }
-  }, [isDragging]);
 
   return (
     <div
-      ref={bubbleRef}
-      className={`story-bubble story-bubble--${bubble.size} story-bubble--${bubble.position} ${isDragging ? 'story-bubble--dragging' : ''}`}
-      onMouseDown={handleMouseDown}
+      className={`story-bubble story-bubble--${bubble.size} story-bubble--${bubble.position} ${dragging ? "story-bubble--dragging" : ""}`}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={release}
+      onPointerCancel={release}
       style={{
-        cursor: isDragging ? 'grabbing' : 'grab',
-        transform: `translate(${position.x}px, ${position.y}px)`,
-        transition: isDragging ? 'none' : 'transform 5s cubic-bezier(0.34, 1.56, 0.64, 1)',
+        cursor: dragging ? "grabbing" : "grab",
+        touchAction: "none",
+        transform: `translate(${offset.x}px, ${offset.y}px)`,
+        transition: dragging ? "none" : "transform 5s cubic-bezier(0.34, 1.56, 0.64, 1)",
       }}
     >
-      <ImageWithFallback
-        src={bubble.src}
-        alt=""
-        className="story-bubble__img"
-      />
+      <ImageWithFallback src={bubble.src} alt="" className="story-bubble__img" draggable={false} />
     </div>
   );
 }
 
 export function MyStoryPage() {
-  // Sealife bubble images
-  const bubbles = [
-    { src: img_new("Sealife", "P1010025", 300, 300).src, size: "medium", position: "top-left" },
-    { src: img_new("Sealife", "Sealife_1", 200, 200).src, size: "large", position: "top-right" },
-    { src: img_new("Sealife", "Sealife_2", 150, 150).src, size: "large", position: "middle-left" },
-    { src: img_new("Sealife", "P1010353-4", 180, 180).src, size: "medium", position: "middle-right" },
-    { src: img_new("Sealife", "P1010103", 120, 120).src, size: "small", position: "bottom-left" },
-    { src: img_new("Sealife", "Sealife_4", 160, 160).src, size: "medium", position: "bottom-right" },
-    { src: img_new("hero", "LilHanni", 160, 160).src, size: "xlarge", position: "top-middle" },
-  ];
-
   return (
     <div className="story-page">
-      {/* Floating bubble images */}
       <div className="story-bubbles">
-        {bubbles.map((bubble, index) => (
-          <DraggableBubble key={index} bubble={bubble} />
+        {BUBBLES.map((bubble) => (
+          <DraggableBubble key={bubble.position} bubble={bubble} />
         ))}
       </div>
 

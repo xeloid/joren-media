@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router";
 import { Menu, X } from "lucide-react";
-import { ThemeToggle } from "../shared/ThemeToggle";
+import { BubbleButton } from "../shared/BubbleButton";
 
 const NAV_LINKS = [
   { to: "/", label: "Home" },
@@ -12,16 +12,16 @@ const NAV_LINKS = [
 
 export function NavBar() {
   const [scrolled, setScrolled] = useState(false);
-  const [nearBottom, setNearBottom] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const handler = () => {
       setScrolled(window.scrollY > 50);
-      // Hide ocean button after scrolling past the hero/top section (~1 viewport height)
-      setNearBottom(window.scrollY > window.innerHeight * 0.8);
+      setPastHero(window.scrollY > window.innerHeight * 0.8);
     };
-    window.addEventListener("scroll", handler);
+    window.addEventListener("scroll", handler, { passive: true });
+    handler();
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
@@ -29,11 +29,6 @@ export function NavBar() {
     <nav className={`nav-bar ${scrolled ? "nav-bar--scrolled" : ""}`}>
       <div className="nav-bar__inner">
         <Link to="/" className="nav-bar__logo">
-          {/*<img
-            src="/images/logos/JoRenMedia_Logo.png" 
-            alt="Jo Ren Media" 
-            className="nav-bar__logo-img"
-          />*/}
           <span>JO REN MEDIA</span>
         </Link>
 
@@ -51,12 +46,12 @@ export function NavBar() {
               {l.label}
             </NavLink>
           ))}
-          {!nearBottom && <ThemeToggle />}
+          {!pastHero && <BubbleButton />}
         </div>
 
         {/* Mobile: theme toggle + hamburger */}
         <div className="flex items-center gap-3 md:hidden">
-          {!nearBottom && <ThemeToggle />}
+          {!pastHero && <BubbleButton />}
           <button
             className="nav-bar__mobile-toggle"
             onClick={() => setOpen(!open)}

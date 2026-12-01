@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router";
 import { ChevronLeft } from "lucide-react";
 import { SectionLabel } from "../components/shared/SectionLabel";
-import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { ImageWithFallback } from "../components/shared/ImageWithFallback";
 import { useSanityCollection } from "../hooks/useSanityCollections";
 
 export function CollectionDetailPage() {
@@ -29,10 +29,9 @@ export function CollectionDetailPage() {
           <p className="page-subtitle">{col.description}</p>
         </div>
 
-        {/* Masonry gallery */}
         <div className="masonry-gallery">
           {col.photos.map((src, i) => (
-            <div key={i} className="masonry-gallery__item group">
+            <div key={src} className="masonry-gallery__item group">
               <ImageWithFallback
                 src={src}
                 alt={`${col.title} - photograph ${i + 1}`}

@@ -3,11 +3,7 @@ interface InstagramIconProps {
   className?: string;
 }
 
-/**
- * Official Instagram SVG icon (from Simple Icons / brand kit).
- * Uses currentColor so it inherits text colour from the parent element,
- * matching the behaviour of lucide-react icons.
- */
+/** Instagram logo (from Simple Icons), coloured with currentColor. */
 export function InstagramIcon({ size = 16, className }: InstagramIconProps) {
   return (
     <svg

@@ -1,173 +1,137 @@
 import { useEffect, useState } from "react";
-import {
-  sanityClient,
-  urlFor,
-  COLLECTIONS_QUERY,
-  COLLECTION_BY_SLUG_QUERY,
-  SITE_SETTINGS_QUERY,
-} from "../lib/sanity";
-import { COLLECTIONS as STATIC_COLLECTIONS, FEATURED_SLUG } from "../data";
+import { COLLECTIONS as STATIC_COLLECTIONS } from "../data";
 
-// ─── Feature flag ─────────────────────────────────────────────────────────────
-// Set to true when you're ready to connect Sanity CMS.
-// While false, all hooks return static data immediately with no API calls.
+// Set to true to load content from Sanity. While false, the hooks return the
+// static data in src/app/data and the Sanity client is never downloaded.
 const SANITY_ENABLED = false;
 
-// ─── Types ────────────────────────────────────────────────────────────────────
+// The Sanity client is only fetched when SANITY_ENABLED is true.
+const loadSanity = () => import("../lib/sanity");
 
-export interface SanityPhoto {
-  _key: string;
+interface SanityImage {
   asset: { _ref: string; _type: string };
-  alt?: string;
-  caption?: string;
 }
 
-export interface SanityCollection {
+interface SanityCollection {
   _id: string;
   title: string;
   slug: string;
   description?: string;
-  cover?: { asset: { _ref: string; _type: string } };
-  photoCount?: number;
-  photos?: SanityPhoto[];
-  featured?: boolean;
+  cover?: SanityImage;
+  photos?: (SanityImage & { _key: string; alt?: string; caption?: string })[];
   pixiesetUrl?: string;
 }
 
-export interface SiteSettings {
-  heroImage?: { asset: { _ref: string; _type: string } };
+interface SanitySiteSettings {
+  heroImage?: SanityImage;
   heroAlt?: string;
-  heroHeading?: string;
   heroTagline?: string;
-  instagramUrl?: string;
-  email?: string;
 }
 
-// ─── Normalised shape (matches what the pages already expect) ─────────────────
-
-export interface NormalisedCollection {
+export interface Collection {
   slug: string;
   title: string;
   description: string;
-  /** URL string ready to drop into <img src> */
   cover: string;
-  /** Array of URL strings ready to drop into <img src> */
   photos: string[];
   pixiesetUrl?: string;
 }
 
-function normalise(c: SanityCollection): NormalisedCollection {
+export interface SiteSettings {
+  heroImageUrl?: string;
+  heroAlt?: string;
+  heroTagline?: string;
+}
+
+async function normalise(c: SanityCollection): Promise<Collection> {
+  const { urlFor } = await loadSanity();
   return {
     slug: c.slug,
     title: c.title,
     description: c.description ?? "",
-    cover: c.cover
-      ? urlFor(c.cover).width(1200).height(800).fit("crop").url()
-      : "",
-    photos: (c.photos ?? []).map((p) =>
-      urlFor(p.asset).width(1400).height(1000).fit("crop").url()
-    ),
+    cover: c.cover ? urlFor(c.cover).width(1200).height(800).fit("crop").url() : "",
+    photos: (c.photos ?? []).map((p) => urlFor(p).width(1400).height(1000).fit("crop").url()),
     pixiesetUrl: c.pixiesetUrl,
   };
 }
 
-// ─── Hook: all collections ────────────────────────────────────────────────────
-
-/**
- * Returns collections from Sanity when available, falling back to the
- * hard-coded static data while loading or if Sanity has no documents yet.
- */
-export function useSanityCollections(): {
-  collections: NormalisedCollection[];
-  loading: boolean;
-  fromSanity: boolean;
-} {
-  const [collections, setCollections] = useState<NormalisedCollection[]>(
-    // Start with static data so the page renders immediately
-    STATIC_COLLECTIONS as NormalisedCollection[]
-  );
-  const [loading, setLoading] = useState(true);
-  const [fromSanity, setFromSanity] = useState(false);
+/** All collections. Starts with static data and swaps in Sanity content if enabled. */
+export function useSanityCollections(): Collection[] {
+  const [collections, setCollections] = useState<Collection[]>(STATIC_COLLECTIONS);
 
   useEffect(() => {
-    if (!SANITY_ENABLED) {
-      setLoading(false);
-      return;
-    }
-    sanityClient
-      .fetch<SanityCollection[]>(COLLECTIONS_QUERY)
+    if (!SANITY_ENABLED) return;
+    let cancelled = false;
+    loadSanity()
+      .then(({ sanityClient, COLLECTIONS_QUERY }) =>
+        sanityClient.fetch<SanityCollection[]>(COLLECTIONS_QUERY)
+      )
+      .then((data) => (data?.length ? Promise.all(data.map(normalise)) : null))
       .then((data) => {
-        if (data && data.length > 0) {
-          setCollections(data.map(normalise));
-          setFromSanity(true);
-        }
-        // If Sanity returns nothing, keep the static fallback
+        if (data && !cancelled) setCollections(data);
       })
-      .catch(() => {
-        // Network error or project not yet set up — keep static data
-      })
-      .finally(() => setLoading(false));
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  return { collections, loading, fromSanity };
+  return collections;
 }
 
-// ─── Hook: single collection by slug ─────────────────────────────────────────
-
-export function useSanityCollection(slug: string): {
-  collection: NormalisedCollection | null;
-  loading: boolean;
-} {
-  const staticMatch = STATIC_COLLECTIONS.find((c) => c.slug === slug) as
-    | NormalisedCollection
-    | undefined;
-
-  const [collection, setCollection] = useState<NormalisedCollection | null>(
-    staticMatch ?? null
-  );
-  const [loading, setLoading] = useState(true);
+/** One collection by slug, or null if it doesn't exist. */
+export function useSanityCollection(slug: string): { collection: Collection | null; loading: boolean } {
+  const staticMatch = STATIC_COLLECTIONS.find((c) => c.slug === slug) ?? null;
+  const [fetched, setFetched] = useState<{ slug: string; collection: Collection | null } | null>(null);
 
   useEffect(() => {
-    if (!SANITY_ENABLED) {
-      setLoading(false);
-      return;
-    }
-    sanityClient
-      .fetch<SanityCollection | null>(COLLECTION_BY_SLUG_QUERY, { slug })
-      .then((data) => {
-        if (data) setCollection(normalise(data));
+    if (!SANITY_ENABLED) return;
+    let cancelled = false;
+    loadSanity()
+      .then(({ sanityClient, COLLECTION_BY_SLUG_QUERY }) =>
+        sanityClient.fetch<SanityCollection | null>(COLLECTION_BY_SLUG_QUERY, { slug })
+      )
+      .then((data) => (data ? normalise(data) : null))
+      .then((collection) => {
+        if (!cancelled) setFetched({ slug, collection });
       })
       .catch(() => {
-        // Keep static fallback
-      })
-      .finally(() => setLoading(false));
+        if (!cancelled) setFetched({ slug, collection: null });
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
 
-  return { collection, loading };
+  if (!SANITY_ENABLED) return { collection: staticMatch, loading: false };
+  if (fetched?.slug !== slug) return { collection: staticMatch, loading: true };
+  return { collection: fetched.collection ?? staticMatch, loading: false };
 }
 
-// ─── Hook: site settings ──────────────────────────────────────────────────────
-
-export function useSiteSettings(): {
-  settings: SiteSettings | null;
-  loading: boolean;
-} {
+/** Site-wide settings from Sanity, or null when Sanity is disabled or empty. */
+export function useSiteSettings(): SiteSettings | null {
   const [settings, setSettings] = useState<SiteSettings | null>(null);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!SANITY_ENABLED) {
-      setLoading(false);
-      return;
-    }
-    sanityClient
-      .fetch<SiteSettings | null>(SITE_SETTINGS_QUERY)
-      .then((data) => {
-        if (data) setSettings(data);
+    if (!SANITY_ENABLED) return;
+    let cancelled = false;
+    loadSanity()
+      .then(async ({ sanityClient, urlFor, SITE_SETTINGS_QUERY }) => {
+        const data = await sanityClient.fetch<SanitySiteSettings | null>(SITE_SETTINGS_QUERY);
+        if (!data || cancelled) return;
+        setSettings({
+          heroImageUrl: data.heroImage
+            ? urlFor(data.heroImage).width(2400).height(1400).fit("crop").url()
+            : undefined,
+          heroAlt: data.heroAlt,
+          heroTagline: data.heroTagline,
+        });
       })
-      .catch(() => {})
-      .finally(() => setLoading(false));
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  return { settings, loading };
+  return settings;
 }

@@ -1,17 +1,11 @@
 @custom-variant dark (&:is(.dark *));
 
-/* ─── Scroll-depth variable (set by DepthGauge.tsx) ─────────────────────────── */
-:root {
-  --scroll-depth: 0;
-}
-
 /* ═══════════════════════════════════════════════════════════════════════════════
    THEME: OCEAN — deep ocean blue palette
    Backgrounds: rich cobalt/navy blues. Foreground: cool ice-blue whites.
    Accent: bright teal (#08dbb8) for contrast against the blue.
    ═══════════════════════════════════════════════════════════════════════════════ */
-:root,
-.theme-ocean {
+:root {
   --font-size: 16px;
   --background: #03111f;          /* deep ocean floor blue */
   --foreground: #ccdff0;          /* warmer blue-white */
@@ -45,94 +39,6 @@
   --sidebar-accent-foreground: #ccdff0;
   --sidebar-border: rgba(107, 174, 212, 0.18);
   --sidebar-ring: rgba(107, 174, 212, 0.35);
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════════
-   THEME: LIGHT — pale seafoam, editorial, bright
-   ═══════════════════════════════════════════════════════════════════════════════ */
-.theme-light {
-  --font-size: 16px;
-  --background: #f4f8f7;
-  --foreground: #0d1f1c;
-  --card: #ffffff;
-  --card-foreground: #0d1f1c;
-  --popover: #ffffff;
-  --popover-foreground: #0d1f1c;
-  --primary: #0a9e85;
-  --primary-foreground: #ffffff;
-  --secondary: #e0f0ed;
-  --secondary-foreground: #1a4a42;
-  --muted: #e8f2f0;
-  --muted-foreground: #4a7a72;
-  --accent: #07b89a;
-  --accent-foreground: #ffffff;
-  --destructive: #d4183d;
-  --destructive-foreground: #ffffff;
-  --border: rgba(7, 184, 154, 0.2);
-  --input: transparent;
-  --input-background: #eaf4f2;
-  --switch-background: #b2ddd7;
-  --font-weight-medium: 500;
-  --font-weight-normal: 300;
-  --ring: rgba(7, 184, 154, 0.35);
-  --radius: 0.125rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0d1f1c;
-  --sidebar-primary: #0a9e85;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e0f0ed;
-  --sidebar-accent-foreground: #0d1f1c;
-  --sidebar-border: rgba(7, 184, 154, 0.2);
-  --sidebar-ring: rgba(7, 184, 154, 0.35);
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════════
-   THEME: DEEP — scroll-driven: ocean blue → abyss black as user descends
-   Background transitions via --scroll-depth (0..1) set by DepthGauge.tsx
-   ═══════════════════════════════════════════════════════════════════════════════ */
-.theme-deep {
-  --font-size: 16px;
-  --foreground: #e8f4f2;
-  --card: #071520;
-  --card-foreground: #e8f4f2;
-  --popover: #071520;
-  --popover-foreground: #e8f4f2;
-  --primary: #0bbfa0;
-  --primary-foreground: #020408;
-  --secondary: #0a1e30;
-  --secondary-foreground: #7ab8d0;
-  --muted: #0b1c2c;
-  --muted-foreground: #4a7a99;
-  --accent: #08dbb8;
-  --accent-foreground: #020408;
-  --destructive: #d4183d;
-  --destructive-foreground: #ffffff;
-  --border: rgba(11, 191, 160, 0.15);
-  --input: transparent;
-  --input-background: #0a1e30;
-  --switch-background: #1a3a52;
-  --font-weight-medium: 500;
-  --font-weight-normal: 300;
-  --ring: rgba(8, 219, 184, 0.35);
-  --radius: 0.125rem;
-  --sidebar: #071520;
-  --sidebar-foreground: #e8f4f2;
-  --sidebar-primary: #0bbfa0;
-  --sidebar-primary-foreground: #020408;
-  --sidebar-accent: #0b1c2c;
-  --sidebar-accent-foreground: #e8f4f2;
-  --sidebar-border: rgba(11, 191, 160, 0.15);
-  --sidebar-ring: rgba(8, 219, 184, 0.35);
-}
-
-/* Deep mode: background interpolates from ocean blue (#0a1f3d) → abyss (#020408) */
-.theme-deep body {
-  background-color: color-mix(
-    in oklch,
-    #020408 calc(var(--scroll-depth) * 100%),
-    #0a1f3d
-  );
-  transition: background-color 0.4s ease;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════════

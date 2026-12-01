@@ -1,4 +1,4 @@
-/*import { defineField, defineType } from "sanity";
+import { defineField, defineType } from "sanity";
 
 export const siteSettingsType = defineType({
   name: "siteSettings",
@@ -50,4 +50,3 @@ export const siteSettingsType = defineType({
     },
   },
 });
-*/

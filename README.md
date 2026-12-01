@@ -1,142 +1,48 @@
-# Jo Ren Media — Photography Portfolio Website
+# Jo Ren Media
 
-A professional photography and videography portfolio website for Jo Ren Media, showcasing underwater, brand, and lifestyle photography.
+Portfolio site for Jo Ren Media, an over and underwater photographer based in Jervis Bay.
 
-🌐 **Live site:** [jorenmedia.com.au](https://jorenmedia.com.au/)
+Live: [jorenmedia.com.au](https://jorenmedia.com.au/)
 
----
+## Stack
 
-## Tech Stack
+- React 18, TypeScript, React Router 7, Vite
+- Tailwind CSS 4 plus BEM classes in `src/styles/components.css`
+- Cloudflare Worker serving the built site and the contact form (`/api/contact`, sent via Resend)
+- Sanity Studio in `studio-joren-media-website/` (not connected yet)
 
-| Layer | Technology |
-|---|---|
-| **Framework** | React 19 + TypeScript |
-| **Routing** | React Router v7 (SPA) |
-| **Build Tool** | Vite |
-| **Styling** | Tailwind CSS v4 + Custom BEM CSS |
-| **UI Components** | shadcn/ui + Lucide React icons |
-| **Hosting** | Cloudflare Pages |
-| **Serverless** | Cloudflare Workers (contact form API) |
-| **CMS** | Sanity.io (Studio included, optional) |
-| **Version Control** | Git + GitHub |
+## Development
 
----
+Requires Node.js 18+.
 
-## Project Structure
-
-```
-JoRen media/
-├── public/
-│   └── images/
-│       ├── collections/        # Photography collection images
-│       ├── hero/               # Hero section images
-│       └── logos/              # Client logos
-├── src/
-│   ├── app/
-│   │   ├── components/
-│   │   │   ├── layout/         # NavBar, Footer, Root
-│   │   │   ├── shared/         # Reusable components
-│   │   │   └── ui/             # shadcn/ui primitives
-│   │   ├── data/
-│   │   │   └── index.ts        # Static site content (collections, testimonials, clients)
-│   │   ├── lib/                # Utilities (images, Sanity client, theme)
-│   │   └── pages/
-│   │       └── home/           # Home page sections
-├── functions/
-│   └── api/
-│       └── contact.ts          # Cloudflare Worker — contact form handler
-├── studio-joren-media-website/ # Sanity Studio (optional CMS)
-└── wrangler.jsonc              # Cloudflare deployment config
-```
-
----
-
-## Getting Started
-
-### Prerequisites
-- Node.js 18+
-- npm
-
-### Install dependencies
 ```bash
 npm install
+npm run dev        # local dev server
+npm run build      # build to dist/
+npm run preview    # build and run with the Worker
+npm run typecheck
 ```
-
-### Run development server
-```bash
-npm run dev
-```
-
-### Build for production
-```bash
-npm run build
-```
-
-### Preview production build
-```bash
-npm run preview
-```
-
----
 
 ## Deployment
 
-The site is deployed to **Cloudflare Pages** with automatic builds from the `main` branch.
+```bash
+npm run deploy
+```
+
+Set `RESEND_API_KEY_PROD` in the Cloudflare dashboard. `TO_EMAIL` is optional and defaults to the Gmail address in `functions/_worker.ts`.
+
+## Content
+
+Collections, testimonials and clients live in `src/app/data/index.ts`.
+
+Photos go in `public/images/collections/<Folder>/`, with a 600px copy of each in `thumbnails/` for cover images and bubbles. Hero and portrait photos are in `public/images/hero/`.
+
+To load content from Sanity instead, set `SANITY_ENABLED = true` in `src/app/hooks/useSanityCollections.ts`. Run the studio with:
 
 ```bash
-# Deploy manually
-npx wrangler pages deploy dist
-```
-
-The contact form API runs as a **Cloudflare Worker** at `/api/contact`.
-
----
-
-## Content Management
-
-Site content (collections, testimonials, clients, products) is managed in:
-
-```
-src/app/data/index.ts
-```
-
-A **Sanity Studio** is included in `studio-joren-media-website/` for future CMS integration.
-
-```bash
-# Run Sanity Studio locally
 cd studio-joren-media-website
 npm run dev
 ```
-
----
-
-## Collections
-
-Photography collections are stored in `public/images/collections/` with one folder per collection:
-
-| Folder | Collection |
-|---|---|
-| `SydneyWeekenderWoebegone/` | Sydney Weekender × Woebegone |
-| `Sealife/` | Sealife |
-| `WoebegoneDiveShopProducts/` | Woebegone Dive |
-| `AprilScubaPhotos/` | Jervis Bay Diving |
-| `SeasideScoops/` | Seaside Scoops |
-| `PippyGirl/` | Pippy Girl |
-
----
-
-## Features
-
-- 📸 **Photography collections** with masonry gallery layout
-- 🌊 **Ocean-themed UI** with depth gauge scroll indicator
-- 🫧 **Interactive bubbles** on My Story page (draggable, spring-back)
-- 🎨 **Theme toggle** with floating bubble animation
-- 📱 **Fully responsive** — mobile-first design
-- 📬 **Contact form** with spam protection (honeypot)
-- 🛒 **Store page** for prints and merchandise
-- ⭐ **Testimonials** with read more/less toggle
-
----
 
 ## License
 

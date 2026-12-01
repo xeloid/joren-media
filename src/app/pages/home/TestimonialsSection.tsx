@@ -74,7 +74,10 @@ export function TestimonialsSection() {
             {TESTIMONIALS.map((_, i) => (
               <button
                 key={i}
-                onClick={() => setIdx(i)}
+                onClick={() => {
+                  setIdx(i);
+                  setExpanded(false);
+                }}
                 className={`testimonials__dot ${i === idx ? "testimonials__dot--active" : ""}`}
                 aria-label={`Go to testimonial ${i + 1}`}
               />

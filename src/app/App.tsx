@@ -1,11 +1,6 @@
 import { RouterProvider } from "react-router";
 import { router } from "./routes";
-import { ThemeProvider } from "./lib/ThemeContext";
 
 export default function App() {
-  return (
-    <ThemeProvider>
-      <RouterProvider router={router} />
-    </ThemeProvider>
-  );
+  return <RouterProvider router={router} />;
 }
