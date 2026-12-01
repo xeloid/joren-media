@@ -24,7 +24,7 @@ A professional photography and videography portfolio website for Jo Ren Media, s
 ## Project Structure
 
 ```
-JoRenMediaWebsite/
+joren-media/
 ├── public/
 │   └── images/
 │       ├── collections/        # Photography collection images
