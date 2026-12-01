@@ -81,17 +81,17 @@
   tab-index: -1;
 }
 
-/* ── Theme Toggle ───────────────────────────────────────────────────────────── */
+/* ── Bubble Button ───────────────────────────────────────────────────────────── */
 
-.theme-toggle {
+.bubble-button {
   @apply flex items-center gap-1.5 text-[11px] tracking-[0.18em] uppercase text-muted-foreground hover:text-accent transition-all duration-300 border border-transparent hover:border-accent/25 px-2.5 py-1.5;
 }
 
-.theme-toggle__icon {
+.bubble-button__icon {
   @apply text-accent text-[13px] leading-none;
 }
 
-.theme-toggle__label {
+.bubble-button__label {
   @apply hidden sm:inline;
 }
 

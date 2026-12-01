@@ -38,9 +38,9 @@ export function BubbleButton() {
 
   return (
     <>
-      <button onClick={spawn} className="theme-toggle" aria-label="Release a sea-life bubble">
-        <span className="theme-toggle__icon">◉</span>
-        <span className="theme-toggle__label">Ocean</span>
+      <button onClick={spawn} className="bubble-button" aria-label="Release a sea-life bubble">
+        <span className="bubble-button__icon">◉</span>
+        <span className="bubble-button__label">Bubbles</span>
       </button>
 
       <div className="floating-bubbles-container">
