@@ -16,7 +16,6 @@ export function ContactPage() {
       </div>
 
       <div className="contact-page__grid">
-        {/* Left — info */}
         <div>
           <SectionLabel>Contact</SectionLabel>
           <h1 className="contact-page__heading">Let's Talk</h1>
@@ -25,13 +24,10 @@ export function ContactPage() {
             what's possible, I'm happy to talk. All enquiries are responded to
             within 24 hours.
           </p>
-        <p>
-          <h2> Are you a small business in Jervis Bay? </h2>
-        </p>
-        <p className="contact-page__intro">
-          <br/>
-          Chat to me for a special discount offer on my services! :)
-        </p>
+          <h2>Are you a small business in Jervis Bay?</h2>
+          <p className="contact-page__intro mt-5">
+            Chat to me for a special discount offer on my services! :)
+          </p>
           <div className="contact-page__details">
             <div className="contact-detail">
               <div className="contact-detail__icon">
@@ -75,7 +71,6 @@ export function ContactPage() {
           </div>
         </div>
 
-        {/* Right — form */}
         <div className="pt-2">
           <ContactForm />
         </div>

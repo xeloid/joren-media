@@ -10,24 +10,16 @@ export function ContactForm() {
     email: "",
     subject: "",
     message: "",
-    website: "", // Honeypot trap
+    website: "", // honeypot
   });
 
-  // Time trap: record when the form was first rendered.
   const mountedAt = useRef<number>(Date.now());
 
   const handle = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Honeypot check — silently succeed
-    if (form.website) {
-      setStatus("sent");
-      return;
-    }
-
-    // Time trap — bot filled the form too fast
-    const elapsed = Date.now() - mountedAt.current;
-    if (elapsed < 4000) {
+    // Bots fill the hidden field or submit instantly; show success without sending.
+    if (form.website || Date.now() - mountedAt.current < 4000) {
       setStatus("sent");
       return;
     }
@@ -39,13 +31,8 @@ export function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          subject: form.subject,
-          message: form.message,
-          // Note: honeypot field is intentionally excluded from API request
-        }),
+        // The worker also checks the honeypot, for bots that post directly.
+        body: JSON.stringify(form),
       });
 
       if (res.ok) {
@@ -79,8 +66,9 @@ export function ContactForm() {
     <form onSubmit={handle} className="contact-form">
       <div className="contact-form__row">
         <div>
-          <label className="form-label">Name</label>
+          <label htmlFor="contact-name" className="form-label">Name</label>
           <input
+            id="contact-name"
             type="text"
             required
             value={form.name}
@@ -90,8 +78,9 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label className="form-label">Email</label>
+          <label htmlFor="contact-email" className="form-label">Email</label>
           <input
+            id="contact-email"
             type="email"
             required
             value={form.email}
@@ -103,8 +92,9 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label className="form-label">Subject</label>
+        <label htmlFor="contact-subject" className="form-label">Subject</label>
         <input
+          id="contact-subject"
           type="text"
           value={form.subject}
           onChange={(e) => setForm({ ...form, subject: e.target.value })}
@@ -114,8 +104,9 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label className="form-label">Message</label>
+        <label htmlFor="contact-message" className="form-label">Message</label>
         <textarea
+          id="contact-message"
           required
           rows={6}
           value={form.message}
@@ -125,8 +116,7 @@ export function ContactForm() {
         />
       </div>
 
-      {/* Honeypot is visually hidden from humans, tempting for bots.
-          We use CSS hiding (not type="hidden") so it appears in the DOM. */}
+      {/* Honeypot: hidden with CSS so bots still see and fill it */}
       <div className="form-honeypot" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input

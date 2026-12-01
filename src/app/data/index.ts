@@ -1,19 +1,6 @@
-import { img, img_new } from "../lib/images";
+import { collectionImage as local, collectionThumb as thumb } from "../lib/images";
 
-// ─── Helper: local image src shorthand ────────────────────────────────────────
-// local(folder, file)    →  /images/collections/folder/file.jpg  (full size)
-// thumb(folder, file)    →  /images/collections/folder/thumbnails/file.jpg (600px)
-// localPng(folder, file) →  /images/collections/folder/file.png
-const local = (folder: string, file: string) =>
-  img_new(folder, file, 1200, 800).src;
-
-const thumb = (folder: string, file: string) =>
-  img_new(folder, file, 600, 400, "jpg", true).src;
-
-const localPng = (folder: string, file: string) =>
-  img_new(folder, file, 1200, 800, "png").src;
-
-// ─── Collections ──────────────────────────────────────────────────────────────
+// Collections
 
 export const COLLECTIONS = [
   {
@@ -102,7 +89,7 @@ export const COLLECTIONS = [
     slug: "jervis-bay-diving",
     title: "Jervis Bay Diving",
     description:
-        "Exploring Jervis Bay under the surface\n",
+        "Exploring Jervis Bay under the surface",
     cover: thumb("AprilScubaPhotos", "WoebegoneBoatCliffs"),
     photos: [
       local("AprilScubaPhotos", "WoebegoneBoatCliffs"),
@@ -164,7 +151,7 @@ export const COLLECTIONS = [
 // The slug of the collection to feature on the home page
 export const FEATURED_SLUG = "sydney-weekender";
 
-// ─── Testimonials ─────────────────────────────────────────────────────────────
+// Testimonials
 
 export const TESTIMONIALS = [
   {
@@ -184,7 +171,7 @@ export const TESTIMONIALS = [
   },
 ];
 
-// ─── Clients ──────────────────────────────────────────────────────────────────
+// Clients
 
 export const CLIENTS = [
   {
@@ -198,81 +185,3 @@ export const CLIENTS = [
     logo: "/images/logos/sydney_weekender_logo_trans.png",
   },
 ];
-
-// ─── Products ─────────────────────────────────────────────────────────────────
-
-/*export const PRODUCTS = [
-  {
-    id: 1,
-    title: "Cathedral Light",
-    collection: "Light & Depth",
-    image: img("1682686580849-3e7f67df4015", 700, 900),
-    sizes: ["8×10", "16×20", "24×30", "30×40"],
-    priceFrom: 85,
-    type: "print",
-  },
-  {
-    id: 2,
-    title: "Open Blue, No. 3",
-    collection: "Open Blue",
-    image: img("1778343215246-7b46a7cd30ae", 700, 900),
-    sizes: ["8×10", "16×20", "24×30"],
-    priceFrom: 85,
-    type: "print",
-  },
-  {
-    id: 3,
-    title: "Iron Ghost",
-    collection: "Wreck Divers",
-    image: img("1573553467420-b2a90be8d317", 700, 900),
-    sizes: ["16×20", "24×30", "30×40"],
-    priceFrom: 120,
-    type: "print",
-  },
-  {
-    id: 4,
-    title: "Indigo Hour",
-    collection: "Twilight Waters",
-    image: img("1565643355044-000fbad87cc5", 700, 900),
-    sizes: ["8×10", "16×20", "24×30"],
-    priceFrom: 85,
-    type: "print",
-  },
-  {
-    id: 5,
-    title: "The Descender",
-    collection: "Open Blue",
-    image: img("1570367364062-4ab01ebf0954", 700, 900),
-    sizes: ["16×20", "24×30", "30×40"],
-    priceFrom: 120,
-    type: "print",
-  },
-  {
-    id: 6,
-    title: "Rock Passage",
-    collection: "Light & Depth",
-    image: img("1682686581660-3693f0c588d2", 700, 900),
-    sizes: ["8×10", "16×20", "24×30", "30×40"],
-    priceFrom: 85,
-    type: "print",
-  },
-  {
-    id: 7,
-    title: "JOREN MEDIA Tee",
-    collection: "Merch",
-    image: local("WoebegoneMerch", "A7401619"),
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    priceFrom: 45,
-    type: "merch",
-  },
-  {
-    id: 8,
-    title: "Ocean Depth Hoodie",
-    collection: "Merch",
-    image: local("WoebegoneMerch", "A7401644"),
-    sizes: ["S", "M", "L", "XL"],
-    priceFrom: 85,
-    type: "merch",
-  },
-];
-*/

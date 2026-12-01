@@ -5,14 +5,7 @@ interface DepthGaugeProps {
   maxDepth?: number;
 }
 
-/**
- * Signature element: a diver's depth gauge fixed to the left edge.
- * The glowing marker descends from 0 m (top of page) to maxDepth (bottom)
- * as the user scrolls. Hidden on mobile (< 900 px).
- *
- * Also sets --scroll-depth (0..1) on :root for the "deep" theme background
- * colour transition.
- */
+/** Depth gauge on the left edge: the marker goes from 0 m to maxDepth as the page scrolls. */
 export function DepthGauge({ maxDepth = 40 }: DepthGaugeProps) {
   const [progress, setProgress] = useState(0);
 
@@ -25,13 +18,11 @@ export function DepthGauge({ maxDepth = 40 }: DepthGaugeProps) {
           ? Math.min(1, Math.max(0, window.scrollY / scrollable))
           : 0;
       setProgress(p);
-      // Drive the deep-mode background colour transition via CSS custom property
-      doc.style.setProperty("--scroll-depth", String(p));
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-    onScroll(); // initialise on mount
+    onScroll();
 
     return () => {
       window.removeEventListener("scroll", onScroll);
@@ -46,10 +37,8 @@ export function DepthGauge({ maxDepth = 40 }: DepthGaugeProps) {
     Math.round((i * maxDepth) / 8)
   );
 
-  // Inset percentage so ticks/marker never touch the very top or bottom edge.
-  // Matches the padding-top/bottom: 12px on .gauge__rail (height ≈ 58vh ≈ ~580px
-  // on a 1000px screen → 12/580 ≈ 2%). Using a fixed 3% gives comfortable room.
-  const PAD = 3; // percent
+  // Inset (%) so ticks and marker don't touch the ends of the rail
+  const PAD = 3;
   const range = 100 - PAD * 2;
   const pct = (ratio: number) => `${PAD + ratio * range}%`;
 

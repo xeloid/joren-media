@@ -2,28 +2,23 @@ import { createClient } from "@sanity/client";
 import { createImageUrlBuilder } from "@sanity/image-url";
 import type { SanityImageSource } from "@sanity/image-url";
 
-// ─── Client ───────────────────────────────────────────────────────────────────
+// Client
 
 export const sanityClient = createClient({
   projectId: "ivha5gu1",
   dataset: "production",
   apiVersion: "2026-05-15",
-  useCdn: import.meta.env.PROD, // CDN in production, direct API in dev
+  useCdn: import.meta.env.PROD,
 });
 
-// ─── Image URL builder ────────────────────────────────────────────────────────
+// Image URL builder
 
 const builder = createImageUrlBuilder(sanityClient);
 
-/** Build a Sanity image URL with optional width/height.
- *
- * Usage:
- *   urlFor(photo.cover).width(1200).height(800).url()
- *   urlFor(photo.cover).url()
- */
+/** Image URL builder, e.g. urlFor(photo).width(1200).url() */
 export const urlFor = (source: SanityImageSource) => builder.image(source);
 
-// ─── GROQ queries ─────────────────────────────────────────────────────────────
+// GROQ queries
 
 /** All published collections, ordered by the `order` field then title. */
 export const COLLECTIONS_QUERY = `

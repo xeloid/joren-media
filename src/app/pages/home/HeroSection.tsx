@@ -1,25 +1,18 @@
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { SectionLabel } from "../../components/shared/SectionLabel";
-import { img_new } from "../../lib/images";
-import { urlFor } from "../../lib/sanity";
+import { heroImage } from "../../lib/images";
 import { useSiteSettings } from "../../hooks/useSanityCollections";
 
-// Local fallback image (already in /public/images/hero/)
-const FALLBACK_SRC = img_new("hero", "ScubaDiver", 2400, 1400).src;
+const FALLBACK_SRC = heroImage("ScubaDiver");
 
 export function HeroSection() {
-  const { settings } = useSiteSettings();
-
-  const heroSrc = settings?.heroImage
-    ? urlFor(settings.heroImage).width(2400).height(1400).fit("crop").url()
-    : FALLBACK_SRC;
-
-  const heroAlt = settings?.heroAlt ?? "Cathedral light through ocean water";
+  const settings = useSiteSettings();
+  const heroSrc = settings?.heroImageUrl ?? FALLBACK_SRC;
+  const heroAlt = settings?.heroAlt ?? "Scuba diver underwater";
 
   return (
     <section className="hero">
-      {/* Background */}
       <div className="hero__bg">
         <img
           src={heroSrc}
@@ -38,10 +31,7 @@ export function HeroSection() {
             <br />
             Media
           </h1>
-          <p className="hero__body">
-            {settings?.heroTagline ??
-              ""}
-          </p>
+          {settings?.heroTagline && <p className="hero__body">{settings.heroTagline}</p>}
           <div className="hero__actions">
             <Link to="/collections" className="btn-primary inline-flex items-center gap-3">
               Explore My Work <ArrowRight size={13} />

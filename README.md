@@ -2,7 +2,7 @@
 
 A professional photography and videography portfolio website for Jo Ren Media, showcasing underwater, brand, and lifestyle photography.
 
-🌐 **Live site:** [jorenmedia.com.au](https://jorenmedia.com.au/)
+**Live site:** [jorenmedia.com.au](https://jorenmedia.com.au/)
 
 ---
 
@@ -10,22 +10,21 @@ A professional photography and videography portfolio website for Jo Ren Media, s
 
 | Layer | Technology |
 |---|---|
-| **Framework** | React 19 + TypeScript |
+| **Framework** | React 18 + TypeScript |
 | **Routing** | React Router v7 (SPA) |
 | **Build Tool** | Vite |
-| **Styling** | Tailwind CSS v4 + Custom BEM CSS |
-| **UI Components** | shadcn/ui + Lucide React icons |
-| **Hosting** | Cloudflare Pages |
-| **Serverless** | Cloudflare Workers (contact form API) |
+| **Styling** | Tailwind CSS v4 + custom BEM CSS |
+| **Icons** | Lucide React |
+| **Hosting** | Cloudflare Workers (static assets) |
+| **Contact form** | Worker route + Resend |
 | **CMS** | Sanity.io (Studio included, optional) |
-| **Version Control** | Git + GitHub |
 
 ---
 
 ## Project Structure
 
 ```
-JoRen media/
+JoRenMediaWebsite/
 ├── public/
 │   └── images/
 │       ├── collections/        # Photography collection images
@@ -35,16 +34,15 @@ JoRen media/
 │   ├── app/
 │   │   ├── components/
 │   │   │   ├── layout/         # NavBar, Footer, Root
-│   │   │   ├── shared/         # Reusable components
-│   │   │   └── ui/             # shadcn/ui primitives
+│   │   │   └── shared/         # Reusable components
 │   │   ├── data/
 │   │   │   └── index.ts        # Static site content (collections, testimonials, clients)
-│   │   ├── lib/                # Utilities (images, Sanity client, theme)
+│   │   ├── hooks/              # Content hooks (static data, optional Sanity)
+│   │   ├── lib/                # Image path helpers, Sanity client
 │   │   └── pages/
 │   │       └── home/           # Home page sections
 ├── functions/
-│   └── api/
-│       └── contact.ts          # Cloudflare Worker — contact form handler
+│   └── _worker.ts              # Worker: /api/contact + static assets
 ├── studio-joren-media-website/ # Sanity Studio (optional CMS)
 └── wrangler.jsonc              # Cloudflare deployment config
 ```
@@ -72,35 +70,41 @@ npm run dev
 npm run build
 ```
 
-### Preview production build
+### Preview production build (with the Worker)
 ```bash
 npm run preview
+```
+
+### Type check
+```bash
+npm run typecheck
 ```
 
 ---
 
 ## Deployment
 
-The site is deployed to **Cloudflare Pages** with automatic builds from the `main` branch.
+The site is deployed as a **Cloudflare Worker** with static assets (see `wrangler.jsonc`).
 
 ```bash
-# Deploy manually
-npx wrangler pages deploy dist
+npm run deploy
 ```
 
-The contact form API runs as a **Cloudflare Worker** at `/api/contact`.
+The Worker handles `POST /api/contact` and serves everything else from `dist/`.
+Set `RESEND_API_KEY_PROD` (and optionally `TO_EMAIL`) in the Cloudflare dashboard.
 
 ---
 
 ## Content Management
 
-Site content (collections, testimonials, clients, products) is managed in:
+Site content (collections, testimonials, clients) is managed in:
 
 ```
 src/app/data/index.ts
 ```
 
 A **Sanity Studio** is included in `studio-joren-media-website/` for future CMS integration.
+To switch the site over, set `SANITY_ENABLED = true` in `src/app/hooks/useSanityCollections.ts`.
 
 ```bash
 # Run Sanity Studio locally
@@ -127,14 +131,13 @@ Photography collections are stored in `public/images/collections/` with one fold
 
 ## Features
 
-- 📸 **Photography collections** with masonry gallery layout
-- 🌊 **Ocean-themed UI** with depth gauge scroll indicator
-- 🫧 **Interactive bubbles** on My Story page (draggable, spring-back)
-- 🎨 **Theme toggle** with floating bubble animation
-- 📱 **Fully responsive** — mobile-first design
-- 📬 **Contact form** with spam protection (honeypot)
-- 🛒 **Store page** for prints and merchandise
-- ⭐ **Testimonials** with read more/less toggle
+- Photography collections with a masonry gallery
+- Depth gauge scroll indicator on the home page
+- Draggable sea-life bubbles on the My Story page
+- "Ocean" button that releases floating sea-life bubbles
+- Responsive layout
+- Contact form with honeypot and time-trap spam protection
+- Testimonials with read more/less
 
 ---
 

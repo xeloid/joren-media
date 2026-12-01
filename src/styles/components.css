@@ -142,67 +142,6 @@
   }
 }
 
-/* Light theme overrides for hard-coded dark colours in components */
-.theme-light .hero__bg {
-  background: #c8e8e2;
-}
-
-.theme-light .hero__bg-img {
-  opacity: 0.1;
-  mix-blend-mode: multiply;
-}
-
-.theme-light .hero__bg-gradient-v {
-  background: linear-gradient(to top, #f4f8f7 0%, rgba(244,248,247,0.4) 50%, transparent 100%);
-}
-
-.theme-light .hero__bg-gradient-h {
-  background: linear-gradient(to right, rgba(244,248,247,0.8) 0%, transparent 60%);
-}
-
-.theme-light .nav-bar {
-  background: linear-gradient(
-    to left,
-    rgba(244, 248, 247, 0.88) 0%,
-    rgba(244, 248, 247, 0.55) 40%,
-    rgba(244, 248, 247, 0) 100%
-  );
-}
-
-.theme-light .nav-bar--scrolled {
-  background: rgba(244, 248, 247, 0.96);
-  border-bottom-color: rgba(7, 184, 154, 0.15);
-  backdrop-filter: blur(8px);
-}
-
-.theme-light .nav-bar__drawer {
-  background: rgba(244, 248, 247, 0.98);
-  border-top-color: rgba(7, 184, 154, 0.15);
-}
-
-.theme-light .footer {
-  background: #e8f2f0;
-  border-top-color: rgba(7, 184, 154, 0.12);
-}
-
-.theme-light .footer__bottom {
-  border-top-color: rgba(7, 184, 154, 0.1);
-}
-
-.theme-light .featured {
-  background: #edf5f3;
-}
-
-.theme-light .clients {
-  background: #edf5f3;
-  border-color: rgba(7, 184, 154, 0.1);
-}
-
-.theme-light .pixieset-note,
-.theme-light .store__note {
-  background: #edf5f3;
-}
-
 /* ── NavBar ─────────────────────────────────────────────────────────────────── */
 
 .nav-bar {
@@ -717,15 +656,6 @@
   @apply text-muted-foreground text-sm leading-relaxed max-w-2xl mx-auto mt-4;
 }
 
-/* Light theme variant for home contact background */
-.theme-light .home-contact__bg-img {
-  @apply opacity-15;
-}
-
-.theme-light .home-contact__bg-overlay {
-  @apply bg-gradient-to-t from-[#f4f8f7] via-[#f4f8f7]/90 to-[#f4f8f7]/95;
-}
-
 /* ── Collections page ───────────────────────────────────────────────────────── */
 
 /* Flex-wrap layout: items center themselves and fill up to 4 per row.
@@ -805,87 +735,6 @@
   @apply mt-16 flex flex-col sm:flex-row gap-4 items-center justify-center;
 }
 
-/* ── Store ──────────────────────────────────────────────────────────────────── */
-
-.store__header {
-  @apply mb-16 flex items-end justify-between;
-}
-
-.store__cart-btn {
-  @apply flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase text-accent border border-accent/30 px-4 py-2.5 hover:bg-accent/10 transition-colors;
-}
-
-.store__section-label {
-  @apply text-[11px] tracking-[0.22em] uppercase text-muted-foreground mb-7;
-}
-
-.store__prints-grid {
-  @apply grid md:grid-cols-2 lg:grid-cols-3 gap-10 mb-24;
-}
-
-.store__merch-grid {
-  @apply grid grid-cols-2 lg:grid-cols-4 gap-8;
-}
-
-.store__note {
-  @apply mt-20 p-10 border border-[rgba(11,191,160,0.1)] bg-[#030710] text-center;
-}
-
-.store__note-body {
-  @apply text-sm text-muted-foreground leading-relaxed max-w-lg mx-auto;
-}
-
-.store__note-link {
-  @apply text-accent hover:text-foreground transition-colors;
-}
-
-/* ── Product card ───────────────────────────────────────────────────────────── */
-
-.product-card__image-wrap {
-  @apply aspect-[3/4] relative overflow-hidden bg-card mb-5;
-}
-
-.product-card__badge {
-  @apply absolute top-3 right-3 bg-accent text-[#04080f] text-[9px] tracking-[0.18em] uppercase px-2.5 py-1;
-}
-
-.product-card__collection {
-  @apply text-[10px] tracking-[0.18em] uppercase text-accent mb-1;
-}
-
-.product-card__title {
-  @apply text-lg font-light text-foreground mb-4;
-  font-family: var(--font-display);
-}
-
-.product-card__sizes {
-  @apply flex flex-wrap gap-2 mb-5;
-}
-
-.size-btn {
-  @apply text-[11px] px-3 py-1.5 border border-border text-muted-foreground hover:border-accent/30 hover:text-foreground transition-all duration-150;
-}
-
-.size-btn--active {
-  @apply border-accent text-accent;
-}
-
-.product-card__footer {
-  @apply flex items-center justify-between;
-}
-
-.product-card__price {
-  @apply text-sm text-foreground;
-}
-
-.btn-add-to-cart {
-  @apply text-[11px] tracking-[0.18em] uppercase px-5 py-2.5 bg-accent text-[#04080f] hover:bg-primary transition-all duration-200;
-}
-
-.btn-in-cart {
-  @apply text-[11px] tracking-[0.18em] uppercase px-5 py-2.5 bg-accent/15 text-accent border border-accent/30 transition-all duration-200;
-}
-
 /* ── Contact page ───────────────────────────────────────────────────────────── */
 
 .contact-page {
@@ -941,15 +790,6 @@
 
 .contact-detail__sub {
   @apply text-xs text-muted-foreground mt-0.5;
-}
-
-/* Light theme variant for contact page background */
-.theme-light .contact-page__bg-img {
-  @apply opacity-15;
-}
-
-.theme-light .contact-page__bg-overlay {
-  @apply bg-gradient-to-t from-[#f4f8f7] via-[#f4f8f7]/90 to-[#f4f8f7]/95;
 }
 
 /* ── Depth Gauge ────────────────────────────────────────────────────────────── */
@@ -1028,15 +868,6 @@
   letter-spacing: 0.12em;
   color: var(--color-accent);
   white-space: nowrap;
-}
-
-/* Light theme variant */
-.theme-light .gauge {
-  background: linear-gradient(to right, 
-    rgba(244, 248, 247, 0.85) 0%, 
-    rgba(244, 248, 247, 0.7) 50%, 
-    rgba(244, 248, 247, 0) 100%
-  );
 }
 
 @media (max-width: 900px) {

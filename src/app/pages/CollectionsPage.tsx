@@ -1,11 +1,11 @@
 import { Link } from "react-router";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { SectionLabel } from "../components/shared/SectionLabel";
-import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { ImageWithFallback } from "../components/shared/ImageWithFallback";
 import { useSanityCollections } from "../hooks/useSanityCollections";
 
 export function CollectionsPage() {
-  const { collections } = useSanityCollections();
+  const collections = useSanityCollections();
 
   return (
     <div className="page-container">
@@ -13,7 +13,6 @@ export function CollectionsPage() {
         <div className="page-header">
           <SectionLabel>My Work</SectionLabel>
           <h1 className="page-title">Collections</h1>
-          <p className="page-subtitle"></p>
         </div>
 
         <div className="collections-grid">
@@ -39,7 +38,6 @@ export function CollectionsPage() {
           ))}
         </div>
 
-        {/* PixieSet note */}
         <div className="pixieset-note">
           <p className="pixieset-note__label">Client Galleries</p>
           <p className="pixieset-note__body">
